@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MarketVerse | فروشگاه مارکت‌ورس</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --border: #334155;
+      --success: #16a34a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 800; font-size: 18px; }
+    .brand small { display: block; font-size: 11px; color: var(--muted); font-weight: 400; }
+    .hdr-actions { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn.primary { background: var(--accent); border-color: var(--accent); font-weight: 700; }
+    .btn.primary:hover { background: var(--accent-hover); }
+    .menu-wrap { position: relative; }
+    .dots { width: 40px; height: 40px; padding: 0; font-size: 20px; }
+    .dropdown {
+      display: none;
+      position: absolute;
+      left: 0;
+      top: 48px;
+      width: 240px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+    }
+    .dropdown.open { display: block; }
+    .dropdown button, .dropdown label {
+      display: block;
+      width: 100%;
+      text-align: right;
+      background: transparent;
+      border: 0;
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .dropdown button:hover, .dropdown label:hover { background: var(--surface-2); }
+
+    main { max-width: 1100px; margin: 0 auto; padding: 18px 16px 72px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+    .search {
+      flex: 1 1 240px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 14px;
+    }
+    .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 16px; }
+    .cat {
+      white-space: nowrap;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .cat.active { background: var(--accent); border-color: var(--accent); font-weight: 700; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .thumb {
+      height: 110px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #172554, #1e293b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      border: 1px solid var(--border);
+    }
+    .tag {
+      width: fit-content;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: #93c5fd;
+    }
+    .desc { margin: 0; font-size: 13px; color: #cbd5e1; line-height: 1.5; }
+    .meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+    .price { font-weight: 700; color: #f8fafc; font-size: 14px; }
+    .actions { display: flex; gap: 8px; margin-top: auto; }
+    .actions .btn.primary { flex: 1; }
+
+    .drawer {
+      display: none;
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .drawer.open { display: block; }
+    .field { display: block; margin-top: 10px; font-size: 13px; color: #cbd5e1; }
+    input, textarea, select {
+      width: 100%;
+      margin-top: 6px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .qty-controls { display: flex; align-items: center; gap: 6px; }
+    .badge-owner {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(22, 163, 74, 0.18);
+      color: #86efac;
+      border: 1px solid rgba(22, 163, 74, 0.4);
+    }
+    pre {
+      margin-top: 12px;
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12px;
+      overflow: auto;
+      direction: ltr;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      MarketVerse
+      <small id="ownerBadge">حالت بازدیدکننده</small>
+    </div>
+    <div class="hdr-actions">
+      <button class="btn" id="cartBtn">سبد (<span id="cartCount">0</span>)</button>
+      <div class="menu-wrap">
+        <button class="btn dots" id="dotsBtn" aria-label="منو">⋮</button>
+        <div class="dropdown" id="dropdown">
+          <button id="ownerToggleBtn">ورود / خروج مالک</button>
+          <button id="addProdBtn">افزودن کالا</button>
+          <button id="workerCfgBtn">تنظیمات Worker</button>
+          <button id="exportBtn">دانلود پشتیبان JSON</button>
+          <label>
+            وارد کردن پشتیبان JSON
+            <input type="file" id="importInput" accept="application/json" hidden />
+          </label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <input class="search" id="searchInput" type="search" placeholder="جستجو در محصولات..." />
+      <span class="meta" id="summaryText"></span>
+    </div>
+
+    <div class="cats" id="catsBar"></div>
+    <div class="grid" id="grid"></div>
+
+    <section class="drawer" id="cartDrawer">
+      <h3>سبد خرید و ثبت سفارش</h3>
+      <div id="cartList"></div>
+      <form id="orderForm">
+        <label class="field">نام مشتری
+          <input id="custName" type="text" required />
+        </label>
+        <label class="field">شماره موبایل (دریافت پیامک)
+          <input id="custPhone" type="tel" required placeholder="09123456789" />
+        </label>
+        <label class="field">نوع سفارش
+          <select id="orderMode">
+            <option value="خرد (B2C)">خرد (B2C)</option>
+            <option value="عمده (B2B)">عمده (B2B)</option>
+          </select>
+        </label>
+        <div class="actions" style="margin-top:14px;">
+          <button class="btn primary" type="submit">ثبت سفارش و ارسال پیامک</button>
+          <button class="btn" type="button" id="clearCartBtn">خالی کردن</button>
+          <button class="btn" type="button" data-close="cartDrawer">بستن</button>
+        </div>
+      </form>
+      <pre id="orderStatus">آماده ثبت سفارش...</pre>
+    </section>
+
+    <section class="drawer" id="addDrawer">
+      <h3>افزودن کالا</h3>
+      <form id="addForm">
+        <label class="field">دسته‌بندی
+          <select id="newCat">
+            <option value="آشپزخانه و گاز">آشپزخانه و گاز</option>
+            <option value="هواپز و پخت">هواپز و پخت</option>
+            <option value="عمده و B2B">عمده و B2B</option>
+            <option value="کالاهای ویژه">کالاهای ویژه</option>
+          </select>
+        </label>
+        <label class="field">عنوان
+          <input id="newTitle" type="text" required />
+        </label>
+        <label class="field">قیمت (تومان)
+          <input id="newPrice" type="number" required />
+        </label>
+        <label class="field">توضیحات
+          <textarea id="newDesc" rows="3" required></textarea>
+        </label>
+        <div class="actions" style="margin-top:14px;">
+          <button class="btn primary" type="submit">ذخیره کالا</button>
+          <button class="btn" type="button" data-close="addDrawer">بستن</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="drawer" id="cfgDrawer">
+      <h3>تنظیمات مالک و Worker</h3>
+      <label class="field">آدرس Cloudflare Worker
+        <input id="cfgWorker" type="url" placeholder="https://your-worker.workers.dev" />
+      </label>
+      <label class="field">PIN مالک
+        <input id="cfgPin" type="password" />
+      </label>
+      <div class="actions" style="margin-top:14px;">
+        <button class="btn primary" id="saveCfgBtn" type="button">ذخیره</button>
+        <button class="btn" type="button" data-close="cfgDrawer">بستن</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const KEY = "marketverse_store_v2";
+    const CATS = ["همه", "آشپزخانه و گاز", "هواپز و پخت", "عمده و B2B", "کالاهای ویژه"];
+    const SEED = {
+      cat: "همه",
+      query: "",
+      isOwner: false,
+      pin: "1234",
+      workerUrl: "",
+      cart: [],
+      products: [
+        { id: 1, icon: "🔥", cat: "آشپزخانه و گاز", title: "محافظ گاز ۲۵×۲۵ تک‌عددی (طوسی)", price: 180000, desc: "مناسب اجاق گاز، مقاوم در برابر حرارت و نظافت آسان.", views: 0 },
+        { id: 2, icon: "🍲", cat: "هواپز و پخت", title: "کفی هواپز ۲۵ سانتی‌متری", price: 220000, desc: "قابل شست‌وشو و مناسب پخت سالم بدون چسبندگی.", views: 0 },
+        { id: 3, icon: "♨️", cat: "هواپز و پخت", title: "کفی هواپز ۲۱×۲۱ سوراخ‌دار و ساده", price: 195000, desc: "جریان هوای یکنواخت و تمیزکاری سریع.", views: 0 },
+        { id: 4, icon: "📦", cat: "عمده و B2B", title: "پک کارتن عمده لوازم آشپزخانه", price: 3200000, desc: "مناسب فروشگاه‌ها و پخش‌کنندگان با امکان استعلام.", views: 0 }
+      ]
+    };
+
+    let store = loadStore();
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(KEY);
+        return raw ? { ...SEED, ...JSON.parse(raw) } : structuredClone(SEED);
+      } catch {
+        return structuredClone(SEED);
+      }
+    }
+    function saveStore() {
+      localStorage.setItem(KEY, JSON.stringify(store));
+      render();
+    }
+
+    function speak(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "fa-IR";
+      window.speechSynthesis.speak(u);
+    }
+
+    function closeDrawers() {
+      ["cartDrawer", "addDrawer", "cfgDrawer"].forEach(id =>
+        document.getElementById(id).classList.remove("open")
+      );
+    }
+
+    function render() {
+      document.getElementById("ownerBadge").innerHTML = store.isOwner
+        ? '<span class="badge-owner">حالت مالک فعال</span>'
+        : "حالت بازدیدکننده";
+
+      const totalViews = store.products.reduce((s, p) => s + (p.views || 0), 0);
+      document.getElementById("summaryText").textContent =
+        `${store.products.length} کالا | ${totalViews} بازدید`;
+
+      const catsBar = document.getElementById("catsBar");
+      catsBar.innerHTML = "";
+      CATS.forEach(c => {
+        const b = document.createElement("button");
+        b.className = "cat" + (store.cat === c ? " active" : "");
+        b.textContent = c;
+        b.onclick = () => { store.cat = c; saveStore(); };
+        catsBar.appendChild(b);
+      });
+
+      const q = store.query.trim().toLowerCase();
+      const filtered = store.products.filter(p => {
+        const catOk = store.cat === "همه" || p.cat === store.cat;
+        const qOk = !q || p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+
+      const grid = document.getElementById("grid");
+      grid.innerHTML = "";
+      filtered.forEach(p => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="thumb">${p.icon || "🛍️"}</div>
+          <span class="tag">${p.cat}</span>
+          <strong>${p.title}</strong>
+          <p class="desc">${p.desc}</p>
+          <div class="meta">
+            <span class="price">${Number(p.price).toLocaleString("fa-IR")} تومان</span>
+            <span>👁 ${p.views || 0}</span>
+          </div>
+          <div class="actions">
+            <button class="btn primary" data-buy="${p.id}">افزودن</button>
+            <button class="btn" data-tts="${p.id}">🔊</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll("[data-buy]").forEach(b => {
+        b.onclick = () => {
+          const p = store.products.find(x => x.id == b.dataset.buy);
+          if (!p) return;
+          p.views = (p.views || 0) + 1;
+          const item = store.cart.find(c => c.id === p.id);
+          if (item) item.qty += 1;
+          else store.cart.push({ id: p.id, title: p.title, price: p.price, qty: 1 });
+          saveStore();
+        };
+      });
+
+      grid.querySelectorAll("[data-tts]").forEach(b => {
+        b.onclick = () => {
+          const p = store.products.find(x => x.id == b.dataset.tts);
+          if (!p) return;
+          p.views = (p.views || 0) + 1;
+          saveStore();
+          speak(`${p.title}. ${p.desc}`);
+        };
+      });
+
+      const count = store.cart.reduce((s, c) => s + c.qty, 0);
+      document.getElementById("cartCount").textContent = count;
+
+      const list = document.getElementById("cartList");
+      if (!store.cart.length) {
+        list.innerHTML = "<p class='desc'>سبد خرید خالی است.</p>";
+      } else {
+        const total = store.cart.reduce((s, c) => s + c.price * c.qty, 0);
+        list.innerHTML = store.cart.map(c => `
+          <div class="cart-row">
+            <div>
+              <strong>${c.title}</strong><br />
+              <span class="meta">${(c.price * c.qty).toLocaleString("fa-IR")} تومان</span>
+            </div>
+            <div class="qty-controls">
+              <button class="btn" data-dec="${c.id}">-</button>
+              <span>${c.qty}</span>
+              <button class="btn" data-inc="${c.id}">+</button>
+            </div>
+          </div>
+        `).join("") + `<div class="cart-row"><strong>جمع کل</strong><strong>${total.toLocaleString("fa-IR")} تومان</strong></div>`;
+
+        list.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => {
+          const it = store.cart.find(x => x.id == b.dataset.inc);
+          if (it) { it.qty += 1; saveStore(); }
+        });
+        list.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => {
+          const it = store.cart.find(x => x.id == b.dataset.dec);
+          if (!it) return;
+          it.qty -= 1;
+          if (it.qty <= 0) store.cart = store.cart.filter(x => x.id != b.dataset.dec);
+          saveStore();
+        });
+      }
+    }
+
+    const dd = document.getElementById("dropdown");
+    document.getElementById("dotsBtn").onclick = e => { e.stopPropagation(); dd.classList.toggle("open"); };
+    document.addEventListener("click", () => dd.classList.remove("open"));
+    document.querySelectorAll("[data-close]").forEach(b => b.onclick = closeDrawers);
+
+    document.getElementById("searchInput").oninput = e => { store.query = e.target.value; saveStore(); };
+    document.getElementById("cartBtn").onclick = () => { closeDrawers(); document.getElementById("cartDrawer").classList.add("open"); };
+    document.getElementById("clearCartBtn").onclick = () => { store.cart = []; saveStore(); };
+
+    document.getElementById("ownerToggleBtn").onclick = () => {
+      if (store.isOwner) { store.isOwner = false; saveStore(); return; }
+      if (prompt("رمز مالک:") === store.pin) { store.isOwner = true; saveStore(); }
+      else alert("رمز اشتباه است.");
+    };
+
+    document.getElementById("addProdBtn").onclick = () => {
+      if (!store.isOwner) return alert("ابتدا وارد حالت مالک شوید.");
+      closeDrawers(); document.getElementById("addDrawer").classList.add("open");
+    };
+
+    document.getElementById("workerCfgBtn").onclick = () => {
+      if (!store.isOwner) return alert("ابتدا وارد حالت مالک شوید.");
+      closeDrawers();
+      document.getElementById("cfgWorker").value = store.workerUrl || "";
+      document.getElementById("cfgPin").value = store.pin || "";
+      document.getElementById("cfgDrawer").classList.add("open");
+    };
+
+    document.getElementById("saveCfgBtn").onclick = () => {
+      store.workerUrl = document.getElementById("cfgWorker").value.trim().replace(/\/+$/, "");
+      const pin = document.getElementById("cfgPin").value.trim();
+      if (pin) store.pin = pin;
+      saveStore(); closeDrawers(); alert("ذخیره شد.");
+    };
+
+    document.getElementById("addForm").onsubmit = e => {
+      e.preventDefault();
+      if (!store.isOwner) return;
+      store.products.unshift({
+        id: Date.now(),
+        icon: "🛍️",
+        cat: document.getElementById("newCat").value,
+        title: document.getElementById("newTitle").value.trim(),
+        price: Number(document.getElementById("newPrice").value),
+        desc: document.getElementById("newDesc").value.trim(),
+        views: 0
+      });
+      saveStore(); e.target.reset(); closeDrawers();
+    };
+
+    document.getElementById("orderForm").onsubmit = async e => {
+      e.preventDefault();
+      const statusEl = document.getElementById("orderStatus");
+      if (!store.workerUrl) {
+        statusEl.textContent = "آدرس Worker در تنظیمات ثبت نشده است.";
+        return;
+      }
+      const itemsText = store.cart.map(c => `${c.title} (${c.qty})`).join("، ") || "سفارش عمومی";
+      const payload = {
+        orderId: "MV-" + Math.floor(1000 + Math.random() * 9000),
+        productName: `${itemsText} [${document.getElementById("orderMode").value}]`,
+        customerName: document.getElementById("custName").value.trim(),
+        receptor: document.getElementById("custPhone").value.trim()
+      };
+      statusEl.textContent = "در حال ارسال...";
+      try {
+        const res = await fetch(store.workerUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        statusEl.textContent = JSON.stringify({ status: res.status, data }, null, 2);
+      } catch (err) {
+        statusEl.textContent = "خطا: " + err;
+      }
+    };
+
+    document.getElementById("exportBtn").onclick = () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(store.products, null, 2)], { type: "application/json" }));
+      a.download = "marketverse-products.json";
+      a.click();
+    };
+
+    document.getElementById("importInput").onchange = async e => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      try {
+        const arr = JSON.parse(await f.text());
+        if (Array.isArray(arr)) { store.products = arr; saveStore(); alert("بارگذاری شد."); }
+      } catch { alert("فایل نامعتبر است."); }
+    };
+
+    render();
+  </script>
+</body>
+</html>
