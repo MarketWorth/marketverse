@@ -1,337 +1,1116 @@
+```html
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MarketVerse</title>
-  <style>
-    :root {
-      --bg: #0b1120;
-      --panel: #111827;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #2563eb;
-      --border: rgba(255, 255, 255, 0.12);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 20px;
-      background: rgba(17, 24, 39, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
-    .brand { font-weight: 700; font-size: 1.2rem; }
-    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    select, button, input, textarea {
-      font: inherit;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      padding: 9px 12px;
-    }
-    button { cursor: pointer; }
-    button.primary { background: var(--accent); border-color: transparent; font-weight: 600; }
-    main { max-width: 1040px; margin: 0 auto; padding: 24px 16px 64px; display: grid; gap: 24px; }
-    .hero {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 16px;
-      align-items: center;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .price { font-weight: 700; color: #60a5fa; }
-    .muted { color: var(--muted); font-size: 0.92rem; }
-    .panel {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      display: grid;
-      gap: 14px;
-    }
-    .cart-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    form { display: grid; gap: 12px; }
-    .status { min-height: 24px; color: #4ade80; font-size: 0.95rem; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Worth Trading Group | گروه تجاری مارکت ورث</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts: Vazirmatn for Persian/Arabic & Plus Jakarta Sans for Brand/Latin -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'Plus Jakarta Sans', 'sans-serif'],
+                        brand: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        ocean: {
+                            950: '#041f2d',
+                            900: '#083344',
+                            800: '#0e4a61',
+                            700: '#155e75',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .brand-font {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: -0.02em;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+        }
+    </style>
 </head>
-<body>
-  <header>
-    <div class="brand">MarketVerse</div>
-    <div class="controls">
-      <select id="langSelect" aria-label="Language">
-        <option value="fa">فارسی</option>
-        <option value="en">English</option>
-        <option value="zh">中文</option>
-      </select>
-      <button id="ttsBtn" type="button">🔊</button>
-      <button id="cartJumpBtn" class="primary" type="button"></button>
-    </div>
-  </header>
+<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden">
 
-  <main>
-    <section class="hero">
-      <div>
-        <h1 id="heroTitle" style="margin:0 0 6px;"></h1>
-        <p id="heroSub" class="muted" style="margin:0;"></p>
-      </div>
-      <div class="muted" id="viewsBadge"></div>
-    </section>
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-ocean-950/95 backdrop-blur-md text-white shadow-lg border-b border-cyan-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-3">
+                <!-- Brand & Logo -->
+                <div class="flex items-center gap-3 shrink-0">
+                    <!-- Hidden input for uploading logo directly from browser if file missing -->
+                    <input type="file" id="logoFileInput" accept="image/*" class="hidden" onchange="handleLogoUpload(event)">
+                    <button type="button" onclick="document.getElementById('logoFileInput').click()" title="برای تغییر یا انتخاب عکس لوگو کلیک کنید" class="relative w-16 h-16 rounded-2xl overflow-hidden border-2 border-cyan-400/60 shadow-lg shadow-cyan-500/20 bg-white flex items-center justify-center shrink-0 group cursor-pointer">
+                        <img id="siteLogoImg" src="1000123826.jpg" alt="Market Worth Logo" class="w-full h-full object-cover scale-125 transition-transform duration-300 group-hover:scale-135" onerror="this.src='https://placehold.co/200x200/083344/22d3ee?text=LOGO'">
+                        <span class="absolute inset-0 bg-black/50 text-[10px] font-bold text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity" data-i18n="logo_upload">آپلود لوگو</span>
+                    </button>
+                    <div class="flex flex-col">
+                        <span class="brand-font text-xl sm:text-2xl font-extrabold bg-gradient-to-l from-cyan-300 via-teal-200 to-white bg-clip-text text-transparent leading-tight">Market Worth</span>
+                        <span class="text-[11px] sm:text-xs text-cyan-200/80 font-medium" data-i18n="brand_sub">گروه تجاری و بازرگانی بین‌المللی</span>
+                    </div>
+                </div>
 
-    <section class="grid" id="productsGrid"></section>
-
-    <section class="panel" id="cartSection">
-      <h2 id="cartTitle" style="margin:0;"></h2>
-      <div id="cartItems"></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong id="totalLabel"></strong>
-        <strong id="totalValue">0</strong>
-      </div>
-
-      <form id="orderForm">
-        <input id="customerName" type="text" required />
-        <input id="customerPhone" type="tel" required />
-        <textarea id="customerNote" rows="2"></textarea>
-        <button id="submitOrderBtn" class="primary" type="submit"></button>
-      </form>
-      <div class="status" id="orderStatus"></div>
-    </section>
-  </main>
-
-  <script>
-    const i18n = {
-      fa: {
-        dir: 'rtl',
-        heroTitle: 'بازار آنلاین مارکت‌ورس',
-        heroSub: 'نسخه به‌روزرسانی‌شده با سبد خرید، ثبت سفارش، پخش صوتی و پشتیبانی چندزبانه',
-        views: (n) => `بازدید این مرورگر: ${n}`,
-        add: 'افزودن به سبد',
-        cartBtn: (n) => `سبد خرید (${n})`,
-        cartTitle: 'سبد خرید و ثبت سفارش',
-        emptyCart: 'سبد خرید خالی است.',
-        remove: 'حذف',
-        total: 'جمع کل',
-        namePh: 'نام و نام خانوادگی',
-        phonePh: 'شماره تماس یا واتساپ',
-        notePh: 'توضیحات یا آدرس تحویل',
-        submit: 'ثبت سفارش',
-        ordered: 'سفارش شما در همین مرورگر ثبت شد.',
-        needItem: 'ابتدا حداقل یک محصول به سبد اضافه کنید.',
-        currency: 'تومان',
-        tts: 'پخش صوتی',
-        products: [
-          { id: 1, name: 'محافظ گاز ۲۵×۲۵ تک‌عددی', desc: 'طوسی، مقاوم در برابر حرارت و قابل شست‌وشو', price: 180000 },
-          { id: 2, name: 'کفی هواپز ۲۵ سانتی‌متری', desc: 'نسخه یکپارچه و مشبک برای گردش هوای بهتر', price: 240000 },
-          { id: 3, name: 'کفی هواپز ۲۱×۲۱', desc: 'مناسب مدل‌های جمع‌وجور، یکپارچه و سوراخ‌دار', price: 210000 }
-        ]
-      },
-      en: {
-        dir: 'ltr',
-        heroTitle: 'MarketVerse Storefront',
-        heroSub: 'Updated build with cart, order submission, voice readout, and multi-language UI',
-        views: (n) => `Browser views: ${n}`,
-        add: 'Add to cart',
-        cartBtn: (n) => `Cart (${n})`,
-        cartTitle: 'Cart & Checkout',
-        emptyCart: 'Your cart is empty.',
-        remove: 'Remove',
-        total: 'Total',
-        namePh: 'Full name',
-        phonePh: 'Phone or WhatsApp',
-        notePh: 'Delivery notes or address',
-        submit: 'Submit Order',
-        ordered: 'Order saved locally in this browser.',
-        needItem: 'Please add at least one item first.',
-        currency: 'USD',
-        tts: 'Read aloud',
-        products: [
-          { id: 1, name: 'Gas Stove Guard 25×25', desc: 'Single pack gray, easy to clean kitchen accessory', price: 12 },
-          { id: 2, name: 'Air Fryer Liner 25cm', desc: 'Solid and perforated airflow options', price: 15 },
-          { id: 3, name: 'Air Fryer Liner 21×21', desc: 'Fits compact basket models', price: 13 }
-        ]
-      },
-      zh: {
-        dir: 'ltr',
-        heroTitle: 'MarketVerse 商城',
-        heroSub: '已更新版本：支持购物车、提交订单、语音朗读与多语言切换',
-        views: (n) => `当前浏览器访问量：${n}`,
-        add: '加入购物车',
-        cartBtn: (n) => `购物车 (${n})`,
-        cartTitle: '购物车与下单',
-        emptyCart: '购物车为空。',
-        remove: '移除',
-        total: '合计',
-        namePh: '姓名',
-        phonePh: '电话或联系方式',
-        notePh: '收货地址或备注',
-        submit: '提交订单',
-        ordered: '订单已保存在当前浏览器中。',
-        needItem: '请先添加至少一件商品。',
-        currency: 'CNY',
-        tts: '语音朗读',
-        products: [
-          { id: 1, name: '燃气灶防油垫 25×25', desc: '单包装灰色，易清洁厨房配件', price: 85 },
-          { id: 2, name: '空气炸锅垫 25cm', desc: '实心与透气孔款可选', price: 105 },
-          { id: 3, name: '空气炸锅垫 21×21', desc: '适配紧凑型炸篮', price: 92 }
-        ]
-      }
-    };
-
-    const state = {
-      lang: localStorage.getItem('mv_lang') || 'fa',
-      cart: JSON.parse(localStorage.getItem('mv_cart') || '[]'),
-      views: (Number(localStorage.getItem('mv_views') || '0') + 1)
-    };
-    localStorage.setItem('mv_views', String(state.views));
-
-    const el = (id) => document.getElementById(id);
-
-    function saveState() {
-      localStorage.setItem('mv_lang', state.lang);
-      localStorage.setItem('mv_cart', JSON.stringify(state.cart));
-    }
-
-    function render() {
-      const t = i18n[state.lang];
-      document.documentElement.lang = state.lang;
-      document.documentElement.dir = t.dir;
-
-      el('langSelect').value = state.lang;
-      el('ttsBtn').title = t.tts;
-      el('heroTitle').textContent = t.heroTitle;
-      el('heroSub').textContent = t.heroSub;
-      el('viewsBadge').textContent = t.views(state.views);
-      el('cartTitle').textContent = t.cartTitle;
-      el('totalLabel').textContent = t.total;
-      el('customerName').placeholder = t.namePh;
-      el('customerPhone').placeholder = t.phonePh;
-      el('customerNote').placeholder = t.notePh;
-      el('submitOrderBtn').textContent = t.submit;
-
-      const totalQty = state.cart.reduce((s, i) => s + i.qty, 0);
-      el('cartJumpBtn').textContent = t.cartBtn(totalQty);
-
-      el('productsGrid').innerHTML = t.products.map((p) => `
-        <article class="card">
-          <strong>${p.name}</strong>
-          <div class="muted">${p.desc}</div>
-          <div class="price">${p.price.toLocaleString()} ${t.currency}</div>
-          <button type="button" onclick="addToCart(${p.id})">${t.add}</button>
-        </article>
-      `).join('');
-
-      if (!state.cart.length) {
-        el('cartItems').innerHTML = `<div class="muted">${t.emptyCart}</div>`;
-        el('totalValue').textContent = `0 ${t.currency}`;
-        return;
-      }
-
-      let sum = 0;
-      el('cartItems').innerHTML = state.cart.map((item) => {
-        const prod = t.products.find((p) => p.id === item.id) || t.products[0];
-        sum += prod.price * item.qty;
-        return `
-          <div class="cart-item">
-            <div>
-              <strong>${prod.name}</strong>
-              <div class="muted">${item.qty} × ${prod.price.toLocaleString()} ${t.currency}</div>
+                <!-- Right Controls: Language & Admin -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <div class="relative">
+                        <select id="langSelector" onchange="changeLanguage(this.value)" class="bg-ocean-900 text-white border border-cyan-400/40 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-cyan-400 cursor-pointer">
+                            <option value="fa">🇮🇷 فارسی (ایران)</option>
+                            <option value="en">🇬🇧 English (انگلیسی)</option>
+                            <option value="ar">🇮🇶 عربی (عراق)</option>
+                            <option value="ku">کوردی (اقلیم کردستان)</option>
+                            <option value="tg">🇹🇯 تاجیکستان</option>
+                            <option value="tk">🇹🇲 ترکمنستان</option>
+                            <option value="ur">🇵🇰 پاکستان</option>
+                            <option value="prs">🇦🇫 دری (افغانستان)</option>
+                            <option value="tr">🇹🇷 ترکیه</option>
+                        </select>
+                    </div>
+                    <button type="button" onclick="openAdminModal()" class="bg-gradient-to-l from-cyan-500 to-teal-500 hover:from-cyan-600 hover:to-teal-600 text-white px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold shadow-md transition-all flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-user-shield"></i>
+                        <span class="hidden sm:inline" data-i18n="admin_btn">مدیریت</span>
+                    </button>
+                </div>
             </div>
-            <button type="button" onclick="removeItem(${item.id})">${t.remove}</button>
-          </div>
-        `;
-      }).join('');
-      el('totalValue').textContent = `${sum.toLocaleString()} ${t.currency}`;
-    }
+        </div>
+    </header>
 
-    window.addToCart = (id) => {
-      const found = state.cart.find((i) => i.id === id);
-      if (found) found.qty += 1;
-      else state.cart.push({ id, qty: 1 });
-      saveState();
-      render();
-    };
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-bl from-ocean-950 via-ocean-900 to-teal-900 text-white overflow-hidden">
+        <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(circle at 20% 30%, #22d3ee 0%, transparent 45%), radial-gradient(circle at 80% 70%, #14b8a6 0%, transparent 45%);"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 relative z-10 text-center">
+            <span class="inline-flex items-center gap-2 bg-cyan-500/20 border border-cyan-400/30 text-cyan-200 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold mb-6">
+                <i class="fa-solid fa-globe"></i>
+                <span data-i18n="hero_badge">تأمین مستقیم از کارخانه و صادرات عمده</span>
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight mb-5 max-w-4xl mx-auto" data-i18n="hero_title">
+                تأمین عمده کالا با بهترین قیمت و ارسال به سراسر منطقه
+            </h1>
+            <p class="text-cyan-100/90 text-sm sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed" data-i18n="hero_desc">
+                مجموعه Market Worth پل ارتباطی مطمئن شما با تولیدکنندگان برتر در حوزه‌های مواد غذایی، بهداشتی و شوینده‌ها، لوازم آشپزخانه و اکسسوری.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <a href="#products" class="bg-cyan-400 hover:bg-cyan-300 text-ocean-950 px-6 py-3 rounded-xl text-sm font-extrabold shadow-lg transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    <span data-i18n="hero_cta_products">مشاهده کاتالوگ کالاها</span>
+                </a>
+                <a href="#order-section" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white px-6 py-3 rounded-xl text-sm font-bold backdrop-blur transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    <span data-i18n="hero_cta_order">ثبت سفارش عمده</span>
+                </a>
+            </div>
+        </div>
+    </section>
 
-    window.removeItem = (id) => {
-      state.cart = state.cart.filter((i) => i.id !== id);
-      saveState();
-      render();
-    };
+    <!-- Products Catalog Section -->
+    <section id="products" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="text-center mb-8">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-ocean-950 mb-2" data-i18n="catalog_title">کاتالوگ محصولات عمده</h2>
+            <p class="text-slate-600 text-sm sm:text-base" data-i18n="catalog_sub">برای ثبت سفارش، روی دکمه سفارش هر کالا کلیک کنید تا نام و کد اختصاصی آن در فرم قرار بگیرد.</p>
+        </div>
 
-    el('langSelect').addEventListener('change', (e) => {
-      state.lang = e.target.value;
-      saveState();
-      render();
-    });
+        <!-- Filter Buttons (Unified & Deduplicated) -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-10">
+            <button type="button" onclick="filterProducts('all', this)" class="filter-btn bg-ocean-900 text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow transition-all cursor-pointer" data-i18n="filter_all">همه کالاها</button>
+            <button type="button" onclick="filterProducts('food', this)" class="filter-btn bg-white text-slate-700 hover:bg-cyan-50 border border-slate-200 px-5 py-2.5 rounded-xl text-sm font-bold transition-all cursor-pointer" data-i18n="filter_food">مواد غذایی</button>
+            <button type="button" onclick="filterProducts('hygiene', this)" class="filter-btn bg-white text-slate-700 hover:bg-cyan-50 border border-slate-200 px-5 py-2.5 rounded-xl text-sm font-bold transition-all cursor-pointer" data-i18n="filter_hygiene">بهداشتی و شوینده‌ها</button>
+            <button type="button" onclick="filterProducts('kitchen', this)" class="filter-btn bg-white text-slate-700 hover:bg-cyan-50 border border-slate-200 px-5 py-2.5 rounded-xl text-sm font-bold transition-all cursor-pointer" data-i18n="filter_kitchen">لوازم آشپزخانه</button>
+            <button type="button" onclick="filterProducts('accessory', this)" class="filter-btn bg-white text-slate-700 hover:bg-cyan-50 border border-slate-200 px-5 py-2.5 rounded-xl text-sm font-bold transition-all cursor-pointer" data-i18n="filter_accessory">اکسسوری</button>
+            <button type="button" onclick="filterProducts('other', this)" class="filter-btn bg-white text-slate-700 hover:bg-cyan-50 border border-slate-200 px-5 py-2.5 rounded-xl text-sm font-bold transition-all cursor-pointer" data-i18n="filter_other">سایر</button>
+            <button type="button" onclick="openAdminAddProduct()" class="bg-gradient-to-l from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600 text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-md transition-all flex items-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-plus-circle"></i>
+                <span data-i18n="add_prod_btn">+ ثبت محصول جدید (مدیریت)</span>
+            </button>
+            <button type="button" onclick="openAdminEditProducts()" class="bg-ocean-900 hover:bg-ocean-800 border border-cyan-400/40 text-cyan-200 px-5 py-2.5 rounded-xl text-sm font-bold shadow-md transition-all flex items-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-pen-to-square"></i>
+                <span data-i18n="edit_prod_btn">ویرایش محصولات (مدیریت)</span>
+            </button>
+        </div>
 
-    el('cartJumpBtn').addEventListener('click', () => {
-      el('cartSection').scrollIntoView({ behavior: 'smooth' });
-    });
+        <!-- Product Cards Grid -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Products will be rendered dynamically by JS -->
+        </div>
+    </section>
 
-    el('ttsBtn').addEventListener('click', () => {
-      if (!('speechSynthesis' in window)) return;
-      const t = i18n[state.lang];
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(`${t.heroTitle}. ${t.heroSub}`);
-      utter.lang = state.lang === 'fa' ? 'fa-IR' : state.lang === 'zh' ? 'zh-CN' : 'en-US';
-      window.speechSynthesis.speak(utter);
-    });
+    <!-- Customer Order Form Section -->
+    <section id="order-section" class="bg-ocean-950/5 border-t border-slate-200 py-14">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-3xl shadow-xl border border-cyan-500/20 p-6 sm:p-10">
+                <div class="text-center mb-8">
+                    <span class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-ocean-900 text-cyan-300 text-2xl mb-4 shadow-md">
+                        <i class="fa-solid fa-file-signature"></i>
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-ocean-950 mb-2" data-i18n="order_title">فرم ثبت سفارش مشتری</h2>
+                    <p class="text-slate-600 text-sm" data-i18n="order_sub">مشخصات سفارش خود را وارد کنید تا مستقیم برای واحد مدیریت ارسال شود.</p>
+                </div>
 
-    el('orderForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const t = i18n[state.lang];
-      if (!state.cart.length) {
-        el('orderStatus').textContent = t.needItem;
-        return;
-      }
-      state.cart = [];
-      saveState();
-      render();
-      e.target.reset();
-      el('orderStatus').textContent = t.ordered;
-    });
+                <form id="orderForm" onsubmit="handleOrderSubmit(event)" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="lbl_prod_name">اسم کالا *</label>
+                            <input type="text" id="orderProdName" required placeholder="مثال: مایع ظرفشویی ۵ لیتری" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="lbl_prod_code">کد محصول (SKU) *</label>
+                            <input type="text" id="orderProdCode" required placeholder="مثال: MW-HYG-201" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm font-mono focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none">
+                        </div>
+                    </div>
 
-    render();
-  </script>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="lbl_buyer_name">اسم خریدار *</label>
+                            <input type="text" id="orderBuyerName" required placeholder="نام و نام خانوادگی / شرکت" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="lbl_buyer_phone">شماره تماس خریدار *</label>
+                            <input type="tel" id="orderBuyerPhone" required placeholder="0912..." class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none" dir="ltr">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="lbl_prod_type">نوع محصول (دسته‌بندی)</label>
+                            <select id="orderProdType" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-cyan-500 outline-none">
+                                <option value="food" data-i18n="filter_food">مواد غذایی</option>
+                                <option value="hygiene" data-i18n="filter_hygiene">بهداشتی و شوینده‌ها</option>
+                                <option value="kitchen" data-i18n="filter_kitchen">لوازم آشپزخانه</option>
+                                <option value="accessory" data-i18n="filter_accessory">اکسسوری</option>
+                                <option value="other" data-i18n="filter_other">سایر</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="lbl_qty">مقدار درخواستی *</label>
+                            <input type="text" id="orderQty" required placeholder="مثال: ۵۰ کارتن / ۵۰۰ عدد" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="lbl_order_img">آپلود عکس محصول یا نمونه درخواستی (اختیاری)</label>
+                        <input type="file" id="orderImageInput" accept="image/*" onchange="previewOrderImage(event)" class="w-full bg-white border border-dashed border-cyan-400 rounded-xl px-4 py-3 text-sm cursor-pointer">
+                        <div id="orderImgPreviewWrap" class="hidden mt-3 flex items-center gap-3">
+                            <img id="orderImgPreview" src="" alt="Preview" class="w-20 h-20 rounded-xl object-cover border border-slate-200 shadow-sm">
+                            <button type="button" onclick="clearOrderImage()" class="text-xs text-rose-600 font-bold hover:underline" data-i18n="btn_remove_img">حذف عکس</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gradient-to-l from-ocean-900 to-teal-700 hover:from-ocean-800 hover:to-teal-600 text-white py-3.5 rounded-2xl text-sm sm:text-base font-extrabold shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span data-i18n="btn_submit_order">ثبت نهایی سفارش و ارسال برای مدیریت</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-ocean-950 text-cyan-100/80 py-10 border-t border-cyan-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <!-- Admin Contact Details -->
+            <div class="bg-ocean-900/70 border border-cyan-500/20 rounded-2xl p-5 sm:p-6">
+                <h3 class="text-center text-white font-extrabold text-sm sm:text-base mb-4 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-headset text-cyan-400"></i>
+                    <span data-i18n="footer_contact_title">راه‌های ارتباط مستقیم با مدیریت وب‌سایت</span>
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
+                    <a href="tel:+989195501021" class="flex items-center justify-center sm:justify-start gap-2.5 bg-ocean-950/80 hover:bg-ocean-800 border border-cyan-500/20 rounded-xl px-4 py-3 text-cyan-100 transition-all">
+                        <i class="fa-solid fa-phone text-cyan-400 shrink-0"></i>
+                        <div class="flex flex-col text-start">
+                            <span class="text-[11px] text-cyan-300/80" data-i18n="contact_phone_lbl">شماره تماس مدیریت</span>
+                            <span class="font-mono font-bold text-white" dir="ltr">09195501021</span>
+                        </div>
+                    </a>
+                    <a href="https://t.me/MarketWorthTrade" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center sm:justify-start gap-2.5 bg-ocean-950/80 hover:bg-ocean-800 border border-cyan-500/20 rounded-xl px-4 py-3 text-cyan-100 transition-all">
+                        <i class="fa-brands fa-telegram text-sky-400 text-base shrink-0"></i>
+                        <div class="flex flex-col text-start">
+                            <span class="text-[11px] text-cyan-300/80" data-i18n="contact_tg_lbl">آیدی تلگرام وب‌سایت</span>
+                            <span class="font-mono font-bold text-white" dir="ltr">@MarketWorthTrade</span>
+                        </div>
+                    </a>
+                    <a href="https://wa.me/989195501021" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center sm:justify-start gap-2.5 bg-ocean-950/80 hover:bg-ocean-800 border border-cyan-500/20 rounded-xl px-4 py-3 text-cyan-100 transition-all">
+                        <i class="fa-brands fa-whatsapp text-emerald-400 text-base shrink-0"></i>
+                        <div class="flex flex-col text-start">
+                            <span class="text-[11px] text-cyan-300/80" data-i18n="contact_wa_lbl">شماره واتساپ وب‌سایت</span>
+                            <span class="font-mono font-bold text-white" dir="ltr">+98 919 550 1021</span>
+                        </div>
+                    </a>
+                    <a href="mailto:marketworth.trade@gmail.com" class="flex items-center justify-center sm:justify-start gap-2.5 bg-ocean-950/80 hover:bg-ocean-800 border border-cyan-500/20 rounded-xl px-4 py-3 text-cyan-100 transition-all">
+                        <i class="fa-solid fa-envelope text-amber-300 shrink-0"></i>
+                        <div class="flex flex-col text-start min-w-0">
+                            <span class="text-[11px] text-cyan-300/80" data-i18n="contact_email_lbl">جیمیل وب‌سایت</span>
+                            <span class="font-mono font-bold text-white truncate" dir="ltr">marketworth.trade@gmail.com</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="text-center text-xs sm:text-sm space-y-2">
+                <p class="brand-font font-bold text-white text-base">Market Worth Trading Group</p>
+                <p data-i18n="footer_copy">© ۱۴۰۵ تمامی حقوق برای گروه تجاری مارکت ورث محفوظ است.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Admin Modal (Login + Dashboard) -->
+    <div id="adminModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto border border-slate-200">
+            <!-- Modal Header -->
+            <div class="sticky top-0 z-10 bg-ocean-950 text-white px-6 py-4 flex items-center justify-between rounded-t-3xl">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-user-shield text-cyan-400 text-lg"></i>
+                    <h3 class="font-bold text-base sm:text-lg">پنل اختصاصی مدیریت Market Worth</h3>
+                </div>
+                <button type="button" onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Login View -->
+            <div id="adminLoginView" class="p-6 sm:p-8 text-center">
+                <p class="text-slate-600 text-sm mb-5">لطفاً رمز عبور مدیریت را وارد کنید (رمز پیش‌فرض: <span class="font-mono font-bold text-ocean-900">1234</span> یا <span class="font-bold text-ocean-900">۱۲۳۴</span>)</p>
+                <div class="max-w-xs mx-auto space-y-3">
+                    <input type="password" id="adminPassInput" onkeydown="if(event.key==='Enter'){handleAdminLogin();}" placeholder="رمز عبور" class="w-full text-center tracking-widest bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-base focus:ring-2 focus:ring-cyan-500 outline-none">
+                    <p id="adminLoginError" class="hidden text-xs font-bold text-rose-600">رمز عبور اشتباه است! لطفاً 1234 را وارد کنید.</p>
+                    <button type="button" onclick="handleAdminLogin()" class="w-full bg-ocean-900 hover:bg-ocean-800 text-white py-3 rounded-xl font-bold text-sm shadow transition-all cursor-pointer">ورود به پنل مدیریت</button>
+                </div>
+            </div>
+
+            <!-- Dashboard View -->
+            <div id="adminDashboardView" class="hidden p-6 space-y-6">
+                <!-- Tabs -->
+                <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+                    <button type="button" onclick="switchAdminTab('addProduct')" id="tabAddProductBtn" class="bg-ocean-900 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">
+                        <i class="fa-solid fa-plus-circle ml-1"></i> ثبت محصول جدید
+                    </button>
+                    <button type="button" onclick="switchAdminTab('manageProducts')" id="tabManageProductsBtn" class="bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">
+                        <i class="fa-solid fa-pen-to-square ml-1"></i> ویرایش محصولات (مدیریت)
+                    </button>
+                    <button type="button" onclick="switchAdminTab('orders')" id="tabOrdersBtn" class="bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">
+                        <i class="fa-solid fa-inbox ml-1"></i> سفارشات مشتریان (<span id="adminOrderCount">0</span>)
+                    </button>
+                    <button type="button" onclick="logoutAdmin()" class="mr-auto text-xs font-bold text-rose-600 hover:underline px-3 py-2 cursor-pointer">
+                        <i class="fa-solid fa-right-from-bracket ml-1"></i> خروج
+                    </button>
+                </div>
+
+                <!-- Add / Edit Product Form -->
+                <form id="adminAddProductForm" onsubmit="handleAddProduct(event)" class="space-y-4">
+                    <input type="hidden" id="editingProdId" value="">
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="admin_lbl_prod_name">نام محصول *</label>
+                            <input type="text" id="newProdName" required placeholder="مثال: مایع ظرفشویی ۵ لیتری" data-i18n-placeholder="ph_prod_name" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="admin_lbl_prod_code">کد اختصاصی محصول *</label>
+                            <input type="text" id="newProdCode" required placeholder="مثال: MW-HYG-305" data-i18n-placeholder="ph_prod_code" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm font-mono">
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lbl_prod_type">نوع محصول (دسته‌بندی)</label>
+                            <select id="newProdCategory" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm">
+                                <option value="food" data-i18n="filter_food">مواد غذایی</option>
+                                <option value="hygiene" data-i18n="filter_hygiene">بهداشتی و شوینده‌ها</option>
+                                <option value="kitchen" data-i18n="filter_kitchen">لوازم آشپزخانه</option>
+                                <option value="accessory" data-i18n="filter_accessory">اکسسوری</option>
+                                <option value="other" data-i18n="filter_other">سایر</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="admin_lbl_stock">تعداد موجودی شارژشده *</label>
+                            <input type="text" id="newProdStock" required placeholder="مثال: ۲۰۰ کارتن" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="admin_lbl_moq">حداقل سفارش (MOQ)</label>
+                            <input type="text" id="newProdMoq" placeholder="مثال: ۱۰ کارتن" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="admin_lbl_desc">توضیحات کوتاه محصول</label>
+                        <textarea id="newProdDesc" rows="2" placeholder="مشخصات فنی، بسته‌بندی، برند کارخانه..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="admin_lbl_images">بارگذاری تصاویر محصول (حداکثر ۳ عکس)</label>
+                        <input type="file" id="newProdImagesInput" accept="image/*" multiple onchange="previewNewProductImages(event)" class="w-full bg-slate-50 border border-dashed border-cyan-400 rounded-xl px-4 py-2.5 text-sm cursor-pointer">
+                        <div id="newProdImagesPreview" class="flex flex-wrap gap-2 mt-2"></div>
+                    </div>
+
+                    <button type="submit" id="adminProdSubmitBtn" class="w-full bg-gradient-to-l from-teal-600 to-cyan-600 hover:from-teal-700 hover:to-cyan-700 text-white py-3 rounded-xl font-bold text-sm shadow-md transition-all cursor-pointer">
+                        <i class="fa-solid fa-check ml-1"></i> ثبت و نمایش در کاتالوگ سایت
+                    </button>
+                    <button type="button" id="cancelEditBtn" onclick="cancelEditProduct()" class="hidden w-full bg-slate-200 hover:bg-slate-300 text-slate-700 py-2.5 rounded-xl font-bold text-xs transition-all cursor-pointer">
+                        انصراف از ویرایش
+                    </button>
+                </form>
+
+                <!-- Manage / Edit Products List -->
+                <div id="adminManageProductsView" class="hidden space-y-3">
+                    <div id="adminProductsList" class="space-y-3"></div>
+                </div>
+
+                <!-- Orders List -->
+                <div id="adminOrdersView" class="hidden space-y-3">
+                    <div id="adminOrdersList" class="space-y-3">
+                        <p class="text-center text-slate-500 text-sm py-8">هنوز سفارشی ثبت نشده است.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-ocean-950 text-white px-5 py-3 rounded-2xl shadow-2xl border border-cyan-400/40 text-xs sm:text-sm font-bold flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-cyan-400"></i>
+        <span id="toastMsg"></span>
+    </div>
+
+    <script>
+        // ===== 1. Translation Dictionary =====
+        const translations = {
+            fa: {
+                dir: 'rtl',
+                brand_sub: 'گروه تجاری و بازرگانی بین‌المللی',
+                admin_btn: 'مدیریت',
+                hero_badge: 'تأمین مستقیم از کارخانه و صادرات عمده',
+                hero_title: 'تأمین عمده کالا با بهترین قیمت و ارسال به سراسر منطقه',
+                hero_desc: 'مجموعه Market Worth پل ارتباطی مطمئن شما با تولیدکنندگان برتر در حوزه‌های مواد غذایی، بهداشتی و شوینده‌ها، لوازم آشپزخانه و اکسسوری.',
+                hero_cta_products: 'مشاهده کاتالوگ کالاها',
+                hero_cta_order: 'ثبت سفارش عمده',
+                catalog_title: 'کاتالوگ محصولات عمده',
+                catalog_sub: 'برای ثبت سفارش، روی دکمه سفارش هر کالا کلیک کنید تا نام و کد اختصاصی آن در فرم قرار بگیرد.',
+                filter_all: 'همه کالاها', filter_food: 'مواد غذایی', filter_hygiene: 'بهداشتی و شوینده‌ها', filter_kitchen: 'لوازم آشپزخانه', filter_accessory: 'اکسسوری', filter_other: 'سایر',
+                cat_food_badge: 'مواد غذایی', cat_hygiene_badge: 'بهداشتی و شوینده‌ها', cat_kitchen_badge: 'لوازم آشپزخانه', cat_accessory_badge: 'اکسسوری', cat_other_badge: 'سایر',
+                add_prod_btn: '+ ثبت محصول جدید (مدیریت)',
+                edit_prod_btn: 'ویرایش محصولات (مدیریت)',
+                stock_label: 'موجودی:',
+                moq_label: 'حداقل سفارش:',
+                btn_remove_img: 'حذف عکس',
+                order_btn: 'سفارش این کالا',
+                order_title: 'فرم ثبت سفارش مشتری',
+                order_sub: 'مشخصات سفارش خود را وارد کنید تا مستقیم برای واحد مدیریت ارسال شود.',
+                lbl_prod_name: 'اسم کالا *', lbl_prod_code: 'کد محصول (SKU) *', lbl_buyer_name: 'اسم خریدار *', lbl_buyer_phone: 'شماره تماس خریدار *',
+                lbl_prod_type: 'نوع محصول (دسته‌بندی)', lbl_qty: 'مقدار درخواستی *', lbl_order_img: 'آپلود عکس محصول یا نمونه درخواستی (اختیاری)',
+                btn_submit_order: 'ثبت نهایی سفارش و ارسال برای مدیریت',
+                footer_contact_title: 'راه‌های ارتباط مستقیم با مدیریت وب‌سایت',
+                contact_phone_lbl: 'شماره تماس مدیریت',
+                contact_tg_lbl: 'آیدی تلگرام وب‌سایت',
+                contact_wa_lbl: 'شماره واتساپ وب‌سایت',
+                contact_email_lbl: 'جیمیل وب‌سایت',
+                footer_copy: '© ۱۴۰۵ تمامی حقوق برای گروه تجاری مارکت ورث محفوظ است.'
+            },
+            en: {
+                dir: 'ltr',
+                brand_sub: 'International Trading & Export Group',
+                admin_btn: 'Admin',
+                hero_badge: 'Direct Factory Supply & Wholesale Export',
+                hero_title: 'Wholesale Supply at Best Prices Across the Region',
+                hero_desc: 'Market Worth is your trusted bridge to top manufacturers in food, hygiene & detergents, kitchenware, and accessories.',
+                hero_cta_products: 'View Product Catalog',
+                hero_cta_order: 'Place Wholesale Order',
+                catalog_title: 'Wholesale Product Catalog',
+                catalog_sub: 'Click the order button on any product to auto-fill its name and SKU in the order form.',
+                filter_all: 'All Products', filter_food: 'Food', filter_hygiene: 'Hygiene & Detergents', filter_kitchen: 'Kitchenware', filter_accessory: 'Accessories', filter_other: 'Other',
+                cat_food_badge: 'Food', cat_hygiene_badge: 'Hygiene & Detergents', cat_kitchen_badge: 'Kitchenware', cat_accessory_badge: 'Accessories', cat_other_badge: 'Other',
+                add_prod_btn: '+ Add New Product (Admin)',
+                edit_prod_btn: 'Edit Products (Admin)',
+                stock_label: 'Stock:',
+                moq_label: 'MOQ:',
+                btn_remove_img: 'Remove Image',
+                order_btn: 'Order This Item',
+                order_title: 'Customer Order Form',
+                order_sub: 'Enter your order details to send them directly to our management team.',
+                lbl_prod_name: 'Product Name *', lbl_prod_code: 'Product Code (SKU) *', lbl_buyer_name: 'Buyer Name *', lbl_buyer_phone: 'Phone Number *',
+                lbl_prod_type: 'Product Category', lbl_qty: 'Requested Quantity *', lbl_order_img: 'Upload Product Image (Optional)',
+                btn_submit_order: 'Submit Final Order to Management',
+                footer_contact_title: 'Direct Contact with Website Management',
+                contact_phone_lbl: 'Admin Phone',
+                contact_tg_lbl: 'Website Telegram ID',
+                contact_wa_lbl: 'Website WhatsApp',
+                contact_email_lbl: 'Website Gmail',
+                footer_copy: '© All rights reserved for Market Worth Trading Group.'
+            },
+            ar: {
+                dir: 'rtl',
+                brand_sub: 'المجموعة التجارية والتصدير الدولي',
+                admin_btn: 'الإدارة',
+                hero_badge: 'توريد مباشر من المصنع وتصدير بالجملة',
+                hero_title: 'توريد البضائع بالجملة بأفضل الأسعار والشحن لجميع المناطق',
+                hero_desc: 'مجموعة Market Worth هي جسرك الموثوق مع أفضل المصانع في المواد الغذائية والمنظفات وأدوات المطبخ والإكسسوارات.',
+                hero_cta_products: 'عرض كتالوج المنتجات',
+                hero_cta_order: 'تقديم طلب جملة',
+                catalog_title: 'كتالوج منتجات الجملة',
+                catalog_sub: 'اضغط على زر الطلب لأي منتج لإضافة اسمه ورمزه تلقائياً إلى نموذج الطلب.',
+                filter_all: 'الكل', filter_food: 'المواد الغذائية', filter_hygiene: 'الصحية والمنظفات', filter_kitchen: 'أدوات المطبخ', filter_accessory: 'الإكسسوارات', filter_other: 'أخرى',
+                cat_food_badge: 'المواد الغذائية', cat_hygiene_badge: 'الصحية والمنظفات', cat_kitchen_badge: 'أدوات المطبخ', cat_accessory_badge: 'الإكسسوارات', cat_other_badge: 'أخرى',
+                add_prod_btn: '+ إضافة منتج جديد (الإدارة)',
+                edit_prod_btn: 'تعديل المنتجات (الإدارة)',
+                stock_label: 'المخزون:',
+                moq_label: 'أقل طلب:',
+                btn_remove_img: 'حذف الصورة',
+                order_btn: 'اطلب هذا المنتج',
+                order_title: 'نموذج طلب العميل',
+                order_sub: 'أدخل تفاصيل طلبك ليتم إرساله مباشرة إلى الإدارة.',
+                lbl_prod_name: 'اسم المنتج *', lbl_prod_code: 'رمز المنتج (SKU) *', lbl_buyer_name: 'اسم المشتري *', lbl_buyer_phone: 'رقم الهاتف *',
+                lbl_prod_type: 'نوع المنتج', lbl_qty: 'الكمية المطلوبة *', lbl_order_img: 'رفع صورة المنتج (اختياري)',
+                btn_submit_order: 'تأكيد وإرسال الطلب للإدارة',
+                footer_contact_title: 'التواصل المباشر مع إدارة الموقع',
+                contact_phone_lbl: 'هاتف الإدارة',
+                contact_tg_lbl: 'معرف تيليغرام الموقع',
+                contact_wa_lbl: 'واتساب الموقع',
+                contact_email_lbl: 'بريد جيميل الموقع',
+                footer_copy: '© جميع الحقوق محفوظة لمجموعة ماركت وورث التجارية.'
+            },
+            ku: {
+                dir: 'rtl',
+                brand_sub: 'گرووپی بازرگانی و هەناردەی نێودەوڵەتی',
+                admin_btn: 'بەڕێوەبردن',
+                hero_badge: 'دابینکردنی ڕاستەوخۆ لە کارگەوە',
+                hero_title: 'دابینکردنی کاڵا بە کۆمەڵ بە باشترین نرخ',
+                hero_desc: 'Market Worth پردی متمانەی ئێوەیە بۆ کاڵای خۆراکی، پاککەرەوەکان، کەرەستەی چێشتخانە و ئێکسسوارات.',
+                hero_cta_products: 'بینینی کاڵاکان',
+                hero_cta_order: 'تۆمارکردنی داواکاری',
+                catalog_title: 'کەتەلۆگی بەرهەمەکان',
+                catalog_sub: 'کلیک لە داواکردنی هەر کاڵایەک بکە بۆ پڕکردنەوەی فۆڕمەکە.',
+                filter_all: 'هەموو کاڵاکان', filter_food: 'خواردەمەنی', filter_hygiene: 'پاککەرەوە و تەندروستی', filter_kitchen: 'کەرەستەی چێشتخانە', filter_accessory: 'ئێکسسوارات', filter_other: 'هی تر',
+                cat_food_badge: 'خواردەمەنی', cat_hygiene_badge: 'پاککەرەوە و تەندروستی', cat_kitchen_badge: 'کەرەستەی چێشتخانە', cat_accessory_badge: 'ئێکسسوارات', cat_other_badge: 'هی تر',
+                add_prod_btn: '+ زیادکردنی بەرهەم (بەڕێوەبردن)',
+                edit_prod_btn: 'دەستکاریکردنی بەرهەمەکان',
+                stock_label: 'بڕی بەردەست:',
+                moq_label: 'کەمترین داواکاری:',
+                btn_remove_img: 'سڕینەوەی وێنە',
+                order_btn: 'داواکردنی ئەم کاڵایە',
+                order_title: 'فۆڕمی داواکاری کڕیار',
+                order_sub: 'زانیارییەکانت بنووسە بۆ ناردن بۆ بەڕێوەبردن.',
+                lbl_prod_name: 'ناوی کاڵا *', lbl_prod_code: 'کۆدی کاڵا *', lbl_buyer_name: 'ناوی کڕیار *', lbl_buyer_phone: 'ژمارەی تەلەفۆن *',
+                lbl_prod_type: 'جۆری کاڵا', lbl_qty: 'بڕی داواکراو *', lbl_order_img: 'بارکردنی وێنەی کاڵا (ئارەزوومەندانە)',
+                btn_submit_order: 'ناردنی داواکاری بۆ بەڕێوەبردن',
+                footer_contact_title: 'پەیوەندی ڕاستەوخۆ لەگەڵ بەڕێوەبردنی ماڵپەڕ',
+                contact_phone_lbl: 'ژمارەی بەڕێوەبەر',
+                contact_tg_lbl: 'ئایدی تێلێگرام',
+                contact_wa_lbl: 'ژمارەی وەتسئەپ',
+                contact_email_lbl: 'جیمەیڵی ماڵپەڕ',
+                footer_copy: '© هەموو مافەکان پارێزراون بۆ Market Worth.'
+            },
+            tr: {
+                dir: 'ltr',
+                brand_sub: 'Uluslararası Ticaret ve İhracat Grubu',
+                admin_btn: 'Yönetim',
+                hero_badge: 'Fabrikadan Doğrudan Toptan Tedarik',
+                hero_title: 'En İyi Fiyatlarla Toptan Ürün Tedariki',
+                hero_desc: 'Market Worth; gıda, hijyen ve deterjan, mutfak gereçleri ve aksesuar alanlarında güvenilir tedarik ortağınızdır.',
+                hero_cta_products: 'Ürün Kataloğu',
+                hero_cta_order: 'Toptan Sipariş Ver',
+                catalog_title: 'Toptan Ürün Kataloğu',
+                catalog_sub: 'Sipariş vermek için herhangi bir ürünün sipariş butonuna tıklayın.',
+                filter_all: 'Tümü', filter_food: 'Gıda', filter_hygiene: 'Hijyen ve Deterjan', filter_kitchen: 'Mutfak Gereçleri', filter_accessory: 'Aksesuar', filter_other: 'Diğer',
+                cat_food_badge: 'Gıda', cat_hygiene_badge: 'Hijyen ve Deterjan', cat_kitchen_badge: 'Mutfak Gereçleri', cat_accessory_badge: 'Aksesuar', cat_other_badge: 'Diğer',
+                add_prod_btn: '+ Yeni Ürün Ekle (Yönetim)',
+                edit_prod_btn: 'Ürünleri Düzenle (Yönetim)',
+                stock_label: 'Stok:',
+                moq_label: 'Min. Sipariş:',
+                btn_remove_img: 'Resmi Kaldır',
+                order_btn: 'Bu Ürünü Sipariş Et',
+                order_title: 'Müşteri Sipariş Formu',
+                order_sub: 'Sipariş bilgilerinizi doldurarak yönetime iletin.',
+                lbl_prod_name: 'Ürün Adı *', lbl_prod_code: 'Ürün Kodu (SKU) *', lbl_buyer_name: 'Alıcı Adı *', lbl_buyer_phone: 'Telefon Numarası *',
+                lbl_prod_type: 'Ürün Kategorisi', lbl_qty: 'Talep Edilen Miktar *', lbl_order_img: 'Ürün Fotoğrafı Yükle (Opsiyonel)',
+                btn_submit_order: 'Siparişi Onayla ve Gönder',
+                footer_contact_title: 'Site Yönetimi ile Doğrudan İletişim',
+                contact_phone_lbl: 'Yönetici Telefonu',
+                contact_tg_lbl: 'Site Telegram ID',
+                contact_wa_lbl: 'Site WhatsApp',
+                contact_email_lbl: 'Site Gmail',
+                footer_copy: '© Tüm hakları Market Worth Trading Group’a aittir.'
+            },
+            tg: {
+                dir: 'ltr',
+                brand_sub: 'Гурӯҳи тиҷоратӣ ва содироти байналмилалӣ',
+                admin_btn: 'Идоракунӣ',
+                hero_badge: 'Таъмини мустақим аз корхона',
+                hero_title: 'Таъмини яклухти мол бо нархи беҳтарин',
+                hero_desc: 'Market Worth — шарики боэътимоди шумо барои маҳсулоти хӯрокворӣ, гигиенӣ, лавозимоти ошхона ва аксессуарҳо.',
+                hero_cta_products: 'Дидани каталог',
+                hero_cta_order: 'Сабти фармоиш',
+                catalog_title: 'Каталоги маҳсулоти яклухт',
+                catalog_sub: 'Барои фармоиш тугмаи фармоиши маҳсулотро пахш кунед.',
+                filter_all: 'Ҳама', filter_food: 'Хӯрокворӣ', filter_hygiene: 'Гигиена ва шустушӯй', filter_kitchen: 'Лавозимоти ошхона', filter_accessory: 'Аксессуар', filter_other: 'Дигар',
+                cat_food_badge: 'Хӯрокворӣ', cat_hygiene_badge: 'Гигиена ва шустушӯй', cat_kitchen_badge: 'Лавозимоти ошхона', cat_accessory_badge: 'Аксессуар', cat_other_badge: 'Дигар',
+                add_prod_btn: '+ Иловаи маҳсулот (Идоракунӣ)',
+                edit_prod_btn: 'Таҳрири маҳсулот (Идоракунӣ)',
+                stock_label: 'Захира:',
+                moq_label: 'Ҳадди ақал:',
+                btn_remove_img: 'Нест кардани акс',
+                order_btn: 'Фармоиш додан',
+                order_title: 'Шакли фармоиши муштарӣ',
+                order_sub: 'Маълумоти фармоишро барои ирсол ба идоракунӣ ворид кунед.',
+                lbl_prod_name: 'Номи мол *', lbl_prod_code: 'Рамзи мол (SKU) *', lbl_buyer_name: 'Номи харидор *', lbl_buyer_phone: 'Рақами телефон *',
+                lbl_prod_type: 'Навъи маҳсулот', lbl_qty: 'Миқдори дархостӣ *', lbl_order_img: 'Боргузории акс (ихтиёрӣ)',
+                btn_submit_order: 'Тасдиқ ва ирсоли фармоиш',
+                footer_contact_title: 'Тамос бо роҳбарияти сомона',
+                contact_phone_lbl: 'Телефони роҳбарият',
+                contact_tg_lbl: 'Телеграми сомона',
+                contact_wa_lbl: 'Вотсапи сомона',
+                contact_email_lbl: 'Ҷимейли сомона',
+                footer_copy: '© Ҳамаи ҳуқуқҳо ба Market Worth тааллуқ доранд.'
+            },
+            tk: {
+                dir: 'ltr',
+                brand_sub: 'Halkara söwda we eksport topary',
+                admin_btn: 'Dolandyryş',
+                hero_badge: 'Zawoddan göni lomaý üpjünçilik',
+                hero_title: 'Iň gowy bahadan lomaý haryt üpjünçiligi',
+                hero_desc: 'Market Worth — azyk, gigiýena we ýuwujy serişdeler, aşhana enjamlary we aksessuarlar boýunça ynamdar hyzmatdaşyňyz.',
+                hero_cta_products: 'Katalogy görmek',
+                hero_cta_order: 'Sargyt bermek',
+                catalog_title: 'Lomaý önümler katalogy',
+                catalog_sub: 'Sargyt etmek üçin önümiň sargyt düwmesine basyň.',
+                filter_all: 'Hemmesi', filter_food: 'Azyk önümleri', filter_hygiene: 'Gigiýena we ýuwujylar', filter_kitchen: 'Aşhana enjamlary', filter_accessory: 'Aksessuar', filter_other: 'Beýleki',
+                cat_food_badge: 'Azyk önümleri', cat_hygiene_badge: 'Gigiýena we ýuwujylar', cat_kitchen_badge: 'Aşhana enjamlary', cat_accessory_badge: 'Aksessuar', cat_other_badge: 'Beýleki',
+                add_prod_btn: '+ Täze önüm goş (Dolandyryş)',
+                edit_prod_btn: 'Önümleri üýtget (Dolandyryş)',
+                stock_label: 'Galyndy:',
+                moq_label: 'Iň az sargyt:',
+                btn_remove_img: 'Suraty aýyr',
+                order_btn: 'Sargyt et',
+                order_title: 'Müşderi sargyt formasy',
+                order_sub: 'Sargyt maglumatlaryny dolduryň.',
+                lbl_prod_name: 'Önümiň ady *', lbl_prod_code: 'Önüm kody (SKU) *', lbl_buyer_name: 'Alyjynyň ady *', lbl_buyer_phone: 'Telefon belgisi *',
+                lbl_prod_type: 'Önüm görnüşi', lbl_qty: 'Mukdary *', lbl_order_img: 'Surat ýükle (islege görä)',
+                btn_submit_order: 'Sargydy tassykla we iber',
+                footer_contact_title: 'Saýtyň dolandyryşy bilen habarlaşmak',
+                contact_phone_lbl: 'Dolandyryş telefony',
+                contact_tg_lbl: 'Saýtyň Telegram ID-si',
+                contact_wa_lbl: 'Saýtyň WhatsApp-y',
+                contact_email_lbl: 'Saýtyň Gmail-i',
+                footer_copy: '© Ähli hukuklar Market Worth tarapyndan goralýar.'
+            },
+            ur: {
+                dir: 'rtl',
+                brand_sub: 'بین الاقوامی تجارتی و برآمدی گروپ',
+                admin_btn: 'ایڈمن',
+                hero_badge: 'فیکٹری سے براہ راست تھوک فراہمی',
+                hero_title: 'بہترین قیمتوں پر تھوک اشیاء کی فراہمی',
+                hero_desc: 'Market Worth خوراک، صفائی و ڈٹرجنٹ، کچن کے سامان اور ایکسیسریز کے لیے آپ کا قابل اعتماد شراکت دار ہے۔',
+                hero_cta_products: 'کیٹلاگ دیکھیں',
+                hero_cta_order: 'آرڈر بک کریں',
+                catalog_title: 'تھوک مصنوعات کیٹلاگ',
+                catalog_sub: 'آرڈر کے لیے کسی بھی پروڈکٹ کے آرڈر بٹن پر کلک کریں۔',
+                filter_all: 'سب', filter_food: 'غذائی اشیاء', filter_hygiene: 'صفائی و ڈٹرجنٹ', filter_kitchen: 'کچن کا سامان', filter_accessory: 'ایکسیسریز', filter_other: 'دیگر',
+                cat_food_badge: 'غذائی اشیاء', cat_hygiene_badge: 'صفائی و ڈٹرجنٹ', cat_kitchen_badge: 'کچن کا سامان', cat_accessory_badge: 'ایکسیسریز', cat_other_badge: 'دیگر',
+                add_prod_btn: '+ نئی پروڈکٹ شامل کریں',
+                edit_prod_btn: 'پروڈکٹس میں ترمیم کریں',
+                stock_label: 'اسٹاک:',
+                moq_label: 'کم از کم آرڈر:',
+                btn_remove_img: 'تصویر ہٹائیں',
+                order_btn: 'آرڈر کریں',
+                order_title: 'کسٹمر آرڈر فارم',
+                order_sub: 'اپنے آرڈر کی تفصیلات درج کریں۔',
+                lbl_prod_name: 'پروڈکٹ کا نام *', lbl_prod_code: 'پروڈکٹ کوڈ (SKU) *', lbl_buyer_name: 'خریدار کا نام *', lbl_buyer_phone: 'فون نمبر *',
+                lbl_prod_type: 'پروڈکٹ کی قسم', lbl_qty: 'مطلوبہ مقدار *', lbl_order_img: 'تصویر اپ لوڈ کریں (اختیاری)',
+                btn_submit_order: 'آرڈر جمع کروائیں',
+                footer_contact_title: 'ویب سائٹ ایڈمن سے براہ راست رابطہ',
+                contact_phone_lbl: 'ایڈمن فون نمبر',
+                contact_tg_lbl: 'ویب سائٹ ٹیلیگرام آئی ڈی',
+                contact_wa_lbl: 'ویب سائٹ واٹس ایپ',
+                contact_email_lbl: 'ویب سائٹ جی میل',
+                footer_copy: '© تمام حقوق Market Worth کے پاس محفوظ ہیں۔'
+            },
+            prs: {
+                dir: 'rtl',
+                brand_sub: 'گروه تجارتی و صادرات بین‌المللی',
+                admin_btn: 'مدیریت',
+                hero_badge: 'تأمین مستقیم از کارخانه و صادرات عمده',
+                hero_title: 'تأمین عمده کالا با بهترین قیمت',
+                hero_desc: 'مجموعه Market Worth پل ارتباطی مطمئن شما با تولیدکنندگان برتر مواد غذایی، بهداشتی و شوینده‌ها، لوازم آشپزخانه و اکسسوری.',
+                hero_cta_products: 'مشاهده کاتالوگ',
+                hero_cta_order: 'ثبت سفارش عمده',
+                catalog_title: 'کاتالوگ محصولات عمده',
+                catalog_sub: 'برای ثبت سفارش روی دکمه سفارش هر کالا کلیک کنید.',
+                filter_all: 'همه کالاها', filter_food: 'مواد غذایی', filter_hygiene: 'بهداشتی و شوینده‌ها', filter_kitchen: 'لوازم آشپزخانه', filter_accessory: 'اکسسوری', filter_other: 'سایر',
+                cat_food_badge: 'مواد غذایی', cat_hygiene_badge: 'بهداشتی و شوینده‌ها', cat_kitchen_badge: 'لوازم آشپزخانه', cat_accessory_badge: 'اکسسوری', cat_other_badge: 'سایر',
+                add_prod_btn: '+ ثبت محصول جدید (مدیریت)',
+                edit_prod_btn: 'ویرایش محصولات (مدیریت)',
+                stock_label: 'موجودی:',
+                moq_label: 'حداقل سفارش:',
+                btn_remove_img: 'حذف عکس',
+                order_btn: 'سفارش این کالا',
+                order_title: 'فرم ثبت سفارش مشتری',
+                order_sub: 'مشخصات سفارش خود را وارد کنید تا برای مدیریت ارسال شود.',
+                lbl_prod_name: 'اسم کالا *', lbl_prod_code: 'کد محصول (SKU) *', lbl_buyer_name: 'اسم خریدار *', lbl_buyer_phone: 'شماره تماس خریدار *',
+                lbl_prod_type: 'نوع محصول', lbl_qty: 'مقدار درخواستی *', lbl_order_img: 'آپلود عکس محصول (اختیاری)',
+                btn_submit_order: 'ثبت نهایی سفارش و ارسال برای مدیریت',
+                footer_contact_title: 'راه‌های ارتباط مستقیم با مدیریت وب‌سایت',
+                contact_phone_lbl: 'شماره تماس مدیریت',
+                contact_tg_lbl: 'آیدی تلگرام وب‌سایت',
+                contact_wa_lbl: 'شماره واتساپ وب‌سایت',
+                contact_email_lbl: 'جیمیل وب‌سایت',
+                footer_copy: '© تمامی حقوق برای گروه تجاری مارکت ورث محفوظ است.'
+            }
+        };
+
+        let currentLang = 'fa';
+        let currentFilter = 'all';
+        let isAdminLoggedIn = false;
+        let orderImageDataUrl = '';
+        let newProductImages = [];
+        const submittedOrders = [];
+
+        // Initial Sample Products
+        const products = [
+            {
+                id: 1,
+                name: 'مایع ظرفشویی صادراتی ۵ لیتری',
+                code: 'MW-HYG-201',
+                category: 'hygiene',
+                stock: '۳۵۰ کارتن',
+                moq: '۲۰ کارتن',
+                desc: 'فرمولاسیون غلیظ با رایحه لیمو و بسته‌بندی مقاوم مخصوص صادرات.',
+                images: ['https://placehold.co/600x400/083344/22d3ee?text=Detergent+5L']
+            },
+            {
+                id: 2,
+                name: 'رب گوجه‌فرنگی قوطی ۸۰۰ گرمی',
+                code: 'MW-FOOD-104',
+                category: 'food',
+                stock: '۵۰۰ کارتن',
+                moq: '۵۰ کارتن',
+                desc: 'بریکس ۲۷، رنگ طبیعی و درب آسان‌بازشو با تاریخ انقضای طولانی.',
+                images: ['https://placehold.co/600x400/0f766e/ffffff?text=Tomato+Paste']
+            },
+            {
+                id: 3,
+                name: 'ست سرویس قابلمه گرانیتی ۱۰ پارچه',
+                code: 'MW-KIT-302',
+                category: 'kitchen',
+                stock: '۱۲۰ ست',
+                moq: '۱۰ ست',
+                desc: 'پوشش نچسب درجه‌یک، درب شیشه‌ای نشکن و رنگ‌بندی متنوع.',
+                images: ['https://placehold.co/600x400/155e75/ffffff?text=Kitchen+Set']
+            },
+            {
+                id: 4,
+                name: 'اکسسوری دکوراتیو رومیزی مدرن',
+                code: 'MW-ACC-408',
+                category: 'accessory',
+                stock: '۲۰۰ عدد',
+                moq: '۲۵ عدد',
+                desc: 'طراحی مینیمال با آبکاری ثابت، مناسب فروشگاه‌های لوکس.',
+                images: ['https://placehold.co/600x400/0e4a61/67e8f9?text=Modern+Accessory']
+            }
+        ];
+
+        // ===== 2. Helper Functions =====
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3200);
+        }
+
+        function toEnglishDigits(str) {
+            const persian = '۰۱۲۳۴۵۶۷۸۹';
+            const arabic = '٠١٢٣٤٥٦٧٨٩';
+            return String(str || '')
+                .replace(/[۰-۹]/g, d => persian.indexOf(d))
+                .replace(/[٠-٩]/g, d => arabic.indexOf(d));
+        }
+
+        function getCategoryLabel(cat) {
+            const dict = translations[currentLang] || translations.fa;
+            const map = {
+                food: dict.cat_food_badge,
+                hygiene: dict.cat_hygiene_badge,
+                kitchen: dict.cat_kitchen_badge,
+                accessory: dict.cat_accessory_badge,
+                other: dict.cat_other_badge
+            };
+            return map[cat] || dict.cat_other_badge;
+        }
+
+        // ===== 3. Language Switcher =====
+        function changeLanguage(lang) {
+            currentLang = translations[lang] ? lang : 'fa';
+            const dict = translations[currentLang];
+            document.documentElement.dir = dict.dir;
+            document.documentElement.lang = currentLang;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (dict[key]) el.setAttribute('placeholder', dict[key]);
+            });
+            renderProducts();
+            if (typeof renderAdminProductsList === 'function') renderAdminProductsList();
+            if (typeof renderAdminOrders === 'function') renderAdminOrders();
+        }
+
+        // ===== 4. Logo Direct Upload =====
+        function handleLogoUpload(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                document.getElementById('siteLogoImg').src = evt.target.result;
+                showToast('لوگوی جدید با موفقیت بارگذاری شد.');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // ===== 5. Render & Filter Products =====
+        function filterProducts(category, btnEl) {
+            currentFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.className = 'filter-btn bg-white text-slate-700 hover:bg-cyan-50 border border-slate-200 px-5 py-2.5 rounded-xl text-sm font-bold transition-all cursor-pointer';
+            });
+            if (btnEl) {
+                btnEl.className = 'filter-btn bg-ocean-900 text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow transition-all cursor-pointer';
+            }
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            const dict = translations[currentLang] || translations.fa;
+            const list = currentFilter === 'all' ? products : products.filter(p => p.category === currentFilter);
+
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-3xl border border-dashed border-slate-300 text-slate-500 text-sm">هنوز محصولی در این دسته‌بندی ثبت نشده است.</div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(p => {
+                const mainImg = (p.images && p.images[0]) ? p.images[0] : 'https://placehold.co/600x400/083344/22d3ee?text=Product';
+                const thumbs = (p.images && p.images.length > 1)
+                    ? `<div class="flex gap-2 mt-2">${p.images.map((img, i) => `<img src="${img}" onclick="document.getElementById('main-img-${p.id}').src='${img}'" class="w-11 h-11 rounded-lg object-cover border-2 border-slate-200 hover:border-cyan-500 cursor-pointer" alt="thumb-${i}">`).join('')}</div>`
+                    : '';
+                return `
+                    <article class="bg-white rounded-3xl border border-slate-200 shadow-sm hover:shadow-xl transition-all overflow-hidden flex flex-col">
+                        <div class="relative p-3 pb-0">
+                            <img id="main-img-${p.id}" src="${mainImg}" alt="${p.name}" class="w-full h-52 object-cover rounded-2xl bg-slate-100">
+                            <span class="absolute top-5 right-5 bg-ocean-950/85 text-cyan-200 text-[11px] font-bold px-3 py-1 rounded-full backdrop-blur">${getCategoryLabel(p.category)}</span>
+                            <span class="absolute bottom-2 left-5 bg-white/95 text-ocean-950 text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg shadow border border-slate-200">${p.code}</span>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col">
+                            ${thumbs}
+                            <h3 class="font-extrabold text-ocean-950 text-lg mt-2 mb-1.5">${p.name}</h3>
+                            <p class="text-slate-600 text-xs leading-relaxed mb-4 flex-1">${p.desc || ''}</p>
+                            <div class="flex flex-wrap gap-2 text-[11px] font-bold mb-4">
+                                <span class="bg-teal-50 text-teal-800 border border-teal-200 px-2.5 py-1 rounded-lg">${dict.stock_label || 'موجودی:'} ${p.stock || '---'}</span>
+                                <span class="bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">${dict.moq_label || 'حداقل سفارش:'} ${p.moq || '---'}</span>
+                            </div>
+                            <button type="button" onclick="selectProductForOrder('${p.name.replace(/'/g, "\\'")}', '${p.code.replace(/'/g, "\\'")}', '${p.category}')" class="w-full bg-ocean-900 hover:bg-teal-700 text-white py-2.5 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                <span>${dict.order_btn}</span>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function selectProductForOrder(name, code, category) {
+            document.getElementById('orderProdName').value = name;
+            document.getElementById('orderProdCode').value = code;
+            document.getElementById('orderProdType').value = category;
+            document.getElementById('order-section').scrollIntoView({ behavior: 'smooth' });
+            showToast(`کالای "${name}" به فرم سفارش منتقل شد.`);
+        }
+
+        // ===== 6. Customer Order Submission =====
+        function previewOrderImage(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                orderImageDataUrl = evt.target.result;
+                document.getElementById('orderImgPreview').src = orderImageDataUrl;
+                document.getElementById('orderImgPreviewWrap').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearOrderImage() {
+            orderImageDataUrl = '';
+            document.getElementById('orderImageInput').value = '';
+            document.getElementById('orderImgPreviewWrap').classList.add('hidden');
+        }
+
+        function handleOrderSubmit(e) {
+            e.preventDefault();
+            const order = {
+                id: Date.now(),
+                prodName: document.getElementById('orderProdName').value.trim(),
+                prodCode: document.getElementById('orderProdCode').value.trim(),
+                buyerName: document.getElementById('orderBuyerName').value.trim(),
+                buyerPhone: document.getElementById('orderBuyerPhone').value.trim(),
+                prodType: document.getElementById('orderProdType').value,
+                qty: document.getElementById('orderQty').value.trim(),
+                image: orderImageDataUrl,
+                date: new Date().toLocaleString('fa-IR')
+            };
+            submittedOrders.unshift(order);
+            document.getElementById('adminOrderCount').textContent = submittedOrders.length;
+            renderAdminOrders();
+            document.getElementById('orderForm').reset();
+            clearOrderImage();
+            showToast('سفارش شما با موفقیت ثبت و برای واحد مدیریت ارسال شد.');
+        }
+
+        // ===== 7. Admin Panel =====
+        function openAdminModal() {
+            document.getElementById('adminModal').classList.remove('hidden');
+            if (isAdminLoggedIn) {
+                document.getElementById('adminLoginView').classList.add('hidden');
+                document.getElementById('adminDashboardView').classList.remove('hidden');
+            } else {
+                document.getElementById('adminLoginView').classList.remove('hidden');
+                document.getElementById('adminDashboardView').classList.add('hidden');
+                document.getElementById('adminLoginError').classList.add('hidden');
+            }
+        }
+
+        function openAdminAddProduct() {
+            openAdminModal();
+            if (isAdminLoggedIn) {
+                cancelEditProduct();
+                switchAdminTab('addProduct');
+            }
+        }
+
+        function openAdminEditProducts() {
+            openAdminModal();
+            if (isAdminLoggedIn) {
+                switchAdminTab('manageProducts');
+            }
+        }
+
+        function closeAdminModal() {
+            document.getElementById('adminModal').classList.add('hidden');
+        }
+
+        function handleAdminLogin() {
+            const rawPass = document.getElementById('adminPassInput').value.trim();
+            const normalized = toEnglishDigits(rawPass);
+            if (normalized === '1234') {
+                isAdminLoggedIn = true;
+                document.getElementById('adminLoginError').classList.add('hidden');
+                document.getElementById('adminLoginView').classList.add('hidden');
+                document.getElementById('adminDashboardView').classList.remove('hidden');
+                document.getElementById('adminPassInput').value = '';
+                switchAdminTab('addProduct');
+                showToast('با موفقیت وارد پنل مدیریت شدید.');
+            } else {
+                document.getElementById('adminLoginError').classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            closeAdminModal();
+            showToast('از پنل مدیریت خارج شدید.');
+        }
+
+        function switchAdminTab(tab) {
+            const addForm = document.getElementById('adminAddProductForm');
+            const manageView = document.getElementById('adminManageProductsView');
+            const ordersView = document.getElementById('adminOrdersView');
+            const addBtn = document.getElementById('tabAddProductBtn');
+            const manageBtn = document.getElementById('tabManageProductsBtn');
+            const ordBtn = document.getElementById('tabOrdersBtn');
+
+            const inactiveCls = 'bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer';
+            const activeCls = 'bg-ocean-900 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer';
+
+            addForm.classList.add('hidden');
+            manageView.classList.add('hidden');
+            ordersView.classList.add('hidden');
+            addBtn.className = inactiveCls;
+            manageBtn.className = inactiveCls;
+            ordBtn.className = inactiveCls;
+
+            if (tab === 'addProduct') {
+                addForm.classList.remove('hidden');
+                addBtn.className = activeCls;
+            } else if (tab === 'manageProducts') {
+                manageView.classList.remove('hidden');
+                manageBtn.className = activeCls;
+                renderAdminProductsList();
+            } else {
+                ordersView.classList.remove('hidden');
+                ordBtn.className = activeCls;
+                renderAdminOrders();
+            }
+        }
+
+        function renderAdminProductsList() {
+            const list = document.getElementById('adminProductsList');
+            if (products.length === 0) {
+                list.innerHTML = `<p class="text-center text-slate-500 text-sm py-8">هیچ محصولی برای ویرایش وجود ندارد.</p>`;
+                return;
+            }
+            list.innerHTML = products.map(p => `
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img src="${(p.images && p.images[0]) ? p.images[0] : 'https://placehold.co/100x100/083344/22d3ee?text=Item'}" class="w-14 h-14 rounded-xl object-cover border border-slate-200 shrink-0" alt="${p.name}">
+                        <div class="min-w-0">
+                            <p class="font-bold text-ocean-950 text-sm truncate">${p.name}</p>
+                            <p class="text-[11px] text-slate-500 font-mono">${p.code} • ${getCategoryLabel(p.category)} • موجودی: ${p.stock || 'نامشخص'}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="startEditProduct(${p.id})" class="bg-cyan-600 hover:bg-cyan-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">
+                            <i class="fa-solid fa-pen ml-1"></i>ویرایش
+                        </button>
+                        <button type="button" onclick="deleteProduct(${p.id})" class="bg-rose-100 hover:bg-rose-200 text-rose-700 px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function startEditProduct(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+            document.getElementById('editingProdId').value = p.id;
+            document.getElementById('newProdName').value = p.name;
+            document.getElementById('newProdCode').value = p.code;
+            document.getElementById('newProdCategory').value = p.category;
+            document.getElementById('newProdStock').value = p.stock || '';
+            document.getElementById('newProdMoq').value = p.moq || '';
+            document.getElementById('newProdDesc').value = p.desc || '';
+            newProductImages = p.images ? [...p.images] : [];
+            const previewWrap = document.getElementById('newProdImagesPreview');
+            previewWrap.innerHTML = newProductImages.map(src => `<img src="${src}" class="w-16 h-16 rounded-xl object-cover border border-slate-200 shadow-sm">`).join('');
+            document.getElementById('adminProdSubmitBtn').innerHTML = '<i class="fa-solid fa-floppy-disk ml-1"></i> ذخیره تغییرات محصول';
+            document.getElementById('cancelEditBtn').classList.remove('hidden');
+            switchAdminTab('addProduct');
+        }
+
+        function cancelEditProduct() {
+            document.getElementById('editingProdId').value = '';
+            document.getElementById('adminAddProductForm').reset();
+            newProductImages = [];
+            document.getElementById('newProdImagesPreview').innerHTML = '';
+            document.getElementById('adminProdSubmitBtn').innerHTML = '<i class="fa-solid fa-check ml-1"></i> ثبت و نمایش در کاتالوگ سایت';
+            document.getElementById('cancelEditBtn').classList.add('hidden');
+        }
+
+        function deleteProduct(id) {
+            const idx = products.findIndex(item => item.id === id);
+            if (idx === -1) return;
+            products.splice(idx, 1);
+            renderProducts();
+            renderAdminProductsList();
+            showToast('محصول از کاتالوگ حذف شد.');
+        }
+
+        function previewNewProductImages(e) {
+            const files = Array.from(e.target.files || []).slice(0, 3);
+            newProductImages = [];
+            const previewWrap = document.getElementById('newProdImagesPreview');
+            previewWrap.innerHTML = '';
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(evt) {
+                    newProductImages.push(evt.target.result);
+                    const img = document.createElement('img');
+                    img.src = evt.target.result;
+                    img.className = 'w-16 h-16 rounded-xl object-cover border border-slate-200 shadow-sm';
+                    previewWrap.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function handleAddProduct(e) {
+            e.preventDefault();
+            const editingId = document.getElementById('editingProdId').value;
+            if (editingId) {
+                const idx = products.findIndex(item => String(item.id) === String(editingId));
+                if (idx !== -1) {
+                    products[idx] = {
+                        ...products[idx],
+                        name: document.getElementById('newProdName').value.trim(),
+                        code: document.getElementById('newProdCode').value.trim(),
+                        category: document.getElementById('newProdCategory').value,
+                        stock: document.getElementById('newProdStock').value.trim(),
+                        moq: document.getElementById('newProdMoq').value.trim() || 'توافقی',
+                        desc: document.getElementById('newProdDesc').value.trim(),
+                        images: newProductImages.length > 0 ? [...newProductImages] : products[idx].images
+                    };
+                    renderProducts();
+                    cancelEditProduct();
+                    switchAdminTab('manageProducts');
+                    showToast('تغییرات محصول با موفقیت ذخیره شد.');
+                    return;
+                }
+            }
+
+            const newProd = {
+                id: Date.now(),
+                name: document.getElementById('newProdName').value.trim(),
+                code: document.getElementById('newProdCode').value.trim(),
+                category: document.getElementById('newProdCategory').value,
+                stock: document.getElementById('newProdStock').value.trim(),
+                moq: document.getElementById('newProdMoq').value.trim() || 'توافقی',
+                desc: document.getElementById('newProdDesc').value.trim(),
+                images: newProductImages.length > 0 ? [...newProductImages] : ['https://placehold.co/600x400/083344/22d3ee?text=New+Product']
+            };
+            products.unshift(newProd);
+            renderProducts();
+            cancelEditProduct();
+            closeAdminModal();
+            showToast(`محصول "${newProd.name}" با موفقیت به کاتالوگ اضافه شد.`);
+        }
+
+        function renderAdminOrders() {
+            const list = document.getElementById('adminOrdersList');
+            if (submittedOrders.length === 0) {
+                list.innerHTML = `<p class="text-center text-slate-500 text-sm py-8">هنوز سفارشی ثبت نشده است.</p>`;
+                return;
+            }
+            list.innerHTML = submittedOrders.map(o => `
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row gap-4 items-start">
+                    ${o.image ? `<img src="${o.image}" class="w-20 h-20 rounded-xl object-cover border border-slate-200 shrink-0" alt="order-img">` : ''}
+                    <div class="flex-1 text-xs sm:text-sm space-y-1">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="font-extrabold text-ocean-950">${o.prodName} <span class="font-mono text-xs text-cyan-700">(${o.prodCode})</span></span>
+                            <span class="text-[11px] text-slate-500">${o.date}</span>
+                        </div>
+                        <p class="text-slate-700"><strong>خریدار:</strong> ${o.buyerName} | <strong>تماس:</strong> <span dir="ltr">${o.buyerPhone}</span></p>
+                        <p class="text-slate-700"><strong>دسته‌بندی:</strong> ${getCategoryLabel(o.prodType)} | <strong>مقدار:</strong> ${o.qty}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Initial Render
+        renderProducts();
+    </script>
 </body>
 </html>
+```
