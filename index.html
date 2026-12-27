@@ -12,7 +12,7 @@
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #2563eb;
-      --border: rgba(255, 255, 255, 0.1);
+      --border: rgba(255, 255, 255, 0.12);
     }
     * { box-sizing: border-box; }
     body {
@@ -20,313 +20,318 @@
       font-family: system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
+      line-height: 1.6;
     }
-    .topbar {
+    header {
       position: sticky;
       top: 0;
       z-index: 10;
-      background: rgba(11, 17, 32, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
       align-items: center;
       justify-content: space-between;
+      padding: 14px 20px;
+      background: rgba(17, 24, 39, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
     }
-    .brand { font-weight: 800; font-size: 1.15rem; }
+    .brand { font-weight: 700; font-size: 1.2rem; }
     .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    select, input, textarea, button {
+    select, button, input, textarea {
+      font: inherit;
       border-radius: 10px;
       border: 1px solid var(--border);
-      font-family: inherit;
-      font-size: 0.92rem;
-    }
-    select, input, textarea {
-      background: var(--panel);
-      color: var(--text);
-      padding: 8px 10px;
-    }
-    button {
-      background: var(--accent);
-      color: #fff;
-      border: 0;
-      padding: 8px 12px;
-      cursor: pointer;
-    }
-    button.ghost {
       background: var(--card);
+      color: var(--text);
+      padding: 9px 12px;
+    }
+    button { cursor: pointer; }
+    button.primary { background: var(--accent); border-color: transparent; font-weight: 600; }
+    main { max-width: 1040px; margin: 0 auto; padding: 24px 16px 64px; display: grid; gap: 24px; }
+    .hero {
+      background: var(--panel);
       border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
     }
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 16px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-    }
-    @media (min-width: 860px) {
-      .container { grid-template-columns: 2fr 1fr; align-items: start; }
-    }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
     }
-    .card, .box {
-      background: var(--card);
+    .card {
+      background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
-    .meta {
+    .price { font-weight: 700; color: #60a5fa; }
+    .muted { color: var(--muted); font-size: 0.92rem; }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: grid;
+      gap: 14px;
+    }
+    .cart-item {
       display: flex;
       justify-content: space-between;
-      color: var(--muted);
-      font-size: 0.82rem;
-      margin-bottom: 6px;
-    }
-    .price { font-weight: 700; margin: 8px 0 12px; }
-    .actions { display: flex; gap: 8px; }
-    .actions button:first-child { flex: 1; }
-    .box h2, .box h3 { margin-top: 0; font-size: 1.05rem; }
-    .row {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 0;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
       border-bottom: 1px solid var(--border);
-      font-size: 0.9rem;
     }
-    .form-grid { display: grid; gap: 10px; margin-top: 12px; }
-    .status { margin-top: 10px; font-size: 0.88rem; color: #93c5fd; }
+    form { display: grid; gap: 12px; }
+    .status { min-height: 24px; color: #4ade80; font-size: 0.95rem; }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand" id="brand-title">MarketVerse</div>
+  <header>
+    <div class="brand">MarketVerse</div>
     <div class="controls">
-      <select id="lang-select" aria-label="Language">
-        <option value="fa">فارسی (RTL)</option>
-        <option value="en">English (LTR)</option>
-        <option value="zh">中文 (LTR)</option>
+      <select id="langSelect" aria-label="Language">
+        <option value="fa">فارسی</option>
+        <option value="en">English</option>
+        <option value="zh">中文</option>
       </select>
-      <button type="button" class="ghost" id="cart-btn">سبد: 0</button>
+      <button id="ttsBtn" type="button">🔊</button>
+      <button id="cartJumpBtn" class="primary" type="button"></button>
     </div>
   </header>
 
-  <main class="container">
-    <section>
-      <div class="toolbar">
-        <input id="search-input" type="search" placeholder="جستجوی محصول..." />
-        <select id="cat-select">
-          <option value="all">همه دسته‌ها</option>
-          <option value="gas">آشپزخانه و گاز</option>
-          <option value="airfryer">هواپز و پخت</option>
-        </select>
+  <main>
+    <section class="hero">
+      <div>
+        <h1 id="heroTitle" style="margin:0 0 6px;"></h1>
+        <p id="heroSub" class="muted" style="margin:0;"></p>
       </div>
-      <div class="grid" id="products-grid"></div>
+      <div class="muted" id="viewsBadge"></div>
     </section>
 
-    <aside class="box" id="order-panel">
-      <h2 id="order-heading">سبد و ثبت سفارش</h2>
-      <div id="cart-items"></div>
-      <form class="form-grid" id="order-form">
-        <input id="buyer-name" type="text" required placeholder="نام و نام خانوادگی / شرکت" />
-        <input id="buyer-contact" type="text" required placeholder="شماره تماس یا ایمیل" />
-        <textarea id="buyer-note" rows="3" placeholder="توضیحات سفارش یا آدرس تحویل"></textarea>
-        <button type="submit" id="submit-order-btn">ثبت سفارش</button>
+    <section class="grid" id="productsGrid"></section>
+
+    <section class="panel" id="cartSection">
+      <h2 id="cartTitle" style="margin:0;"></h2>
+      <div id="cartItems"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong id="totalLabel"></strong>
+        <strong id="totalValue">0</strong>
+      </div>
+
+      <form id="orderForm">
+        <input id="customerName" type="text" required />
+        <input id="customerPhone" type="tel" required />
+        <textarea id="customerNote" rows="2"></textarea>
+        <button id="submitOrderBtn" class="primary" type="submit"></button>
       </form>
-      <div class="status" id="order-status"></div>
-    </aside>
+      <div class="status" id="orderStatus"></div>
+    </section>
   </main>
 
   <script>
     const i18n = {
       fa: {
-        dir: "rtl", lang: "fa",
-        brand: "MarketVerse",
-        search: "جستجوی محصول...",
-        allCats: "همه دسته‌ها",
-        gas: "آشپزخانه و گاز",
-        airfryer: "هواپز و پخت",
-        add: "افزودن",
-        speak: "صدا",
-        views: "بازدید",
-        cart: "سبد",
-        orderHeading: "سبد و ثبت سفارش",
-        emptyCart: "سبد خرید خالی است.",
-        name: "نام و نام خانوادگی / شرکت",
-        contact: "شماره تماس یا ایمیل",
-        note: "توضیحات سفارش یا آدرس تحویل",
-        submit: "ثبت سفارش",
-        submitted: "سفارش به‌صورت محلی ثبت شد (برای ذخیره دائمی به بک‌اند نیاز است)."
+        dir: 'rtl',
+        heroTitle: 'بازار آنلاین مارکت‌ورس',
+        heroSub: 'نسخه به‌روزرسانی‌شده با سبد خرید، ثبت سفارش و پشتیبانی چندزبانه',
+        views: (n) => `بازدید این مرورگر: ${n}`,
+        add: 'افزودن به سبد',
+        cartBtn: (n) => `سبد خرید (${n})`,
+        cartTitle: 'سبد خرید و ثبت سفارش',
+        emptyCart: 'سبد خرید خالی است.',
+        remove: 'حذف',
+        total: 'جمع کل',
+        namePh: 'نام و نام خانوادگی',
+        phonePh: 'شماره تماس یا واتساپ',
+        notePh: 'توضیحات یا آدرس تحویل',
+        submit: 'ثبت سفارش',
+        ordered: 'سفارش شما در همین مرورگر ثبت شد.',
+        needItem: 'ابتدا حداقل یک محصول به سبد اضافه کنید.',
+        currency: 'تومان',
+        tts: 'پخش صوتی',
+        products: [
+          { id: 1, name: 'محافظ گاز ۲۵×۲۵ تک‌عددی', desc: 'مناسب آشپزخانه، مقاوم و قابل شست‌وشو', price: 180000 },
+          { id: 2, name: 'کفی هواپز ۲۵ سانتی‌متری', desc: 'نسخه یکپارچه و مشبک برای گردش هوا', price: 240000 },
+          { id: 3, name: 'کفی هواپز ۲۱×۲۱', desc: 'سازگار با مدل‌های جمع‌وجور', price: 210000 }
+        ]
       },
       en: {
-        dir: "ltr", lang: "en",
-        brand: "MarketVerse",
-        search: "Search products...",
-        allCats: "All categories",
-        gas: "Kitchen & Stove",
-        airfryer: "Air Fryer & Baking",
-        add: "Add",
-        speak: "Voice",
-        views: "Views",
-        cart: "Cart",
-        orderHeading: "Cart & Order",
-        emptyCart: "Cart is empty.",
-        name: "Full name / Company",
-        contact: "Phone or email",
-        note: "Order notes or shipping address",
-        submit: "Place order",
-        submitted: "Order recorded locally (backend required for persistent storage)."
+        dir: 'ltr',
+        heroTitle: 'MarketVerse Storefront',
+        heroSub: 'Updated build with cart, order submission, and multi-language UI',
+        views: (n) => `Browser views: ${n}`,
+        add: 'Add to cart',
+        cartBtn: (n) => `Cart (${n})`,
+        cartTitle: 'Cart & Checkout',
+        emptyCart: 'Your cart is empty.',
+        remove: 'Remove',
+        total: 'Total',
+        namePh: 'Full name',
+        phonePh: 'Phone or WhatsApp',
+        notePh: 'Delivery notes or address',
+        submit: 'Submit Order',
+        ordered: 'Order saved locally in this browser.',
+        needItem: 'Please add at least one item first.',
+        currency: 'USD',
+        tts: 'Read aloud',
+        products: [
+          { id: 1, name: 'Gas Stove Guard 25×25', desc: 'Single pack, easy to clean kitchen accessory', price: 12 },
+          { id: 2, name: 'Air Fryer Liner 25cm', desc: 'Solid and perforated airflow options', price: 15 },
+          { id: 3, name: 'Air Fryer Liner 21×21', desc: 'Fits compact basket models', price: 13 }
+        ]
       },
       zh: {
-        dir: "ltr", lang: "zh",
-        brand: "MarketVerse",
-        search: "搜索商品...",
-        allCats: "全部分类",
-        gas: "厨房与燃气",
-        airfryer: "空气炸锅与烘焙",
-        add: "加入",
-        speak: "朗读",
-        views: "浏览",
-        cart: "购物车",
-        orderHeading: "购物车与下单",
-        emptyCart: "购物车为空。",
-        name: "姓名 / 公司",
-        contact: "电话或邮箱",
-        note: "订单备注或收货地址",
-        submit: "提交订单",
-        submitted: "订单已在本地记录（持久化需连接后端）。"
+        dir: 'ltr',
+        heroTitle: 'MarketVerse 商城',
+        heroSub: '已更新版本：支持购物车、提交订单与多语言切换',
+        views: (n) => `当前浏览器访问量：${n}`,
+        add: '加入购物车',
+        cartBtn: (n) => `购物车 (${n})`,
+        cartTitle: '购物车与下单',
+        emptyCart: '购物车为空。',
+        remove: '移除',
+        total: '合计',
+        namePh: '姓名',
+        phonePh: '电话或联系方式',
+        notePh: '收货地址或备注',
+        submit: '提交订单',
+        ordered: '订单已保存在当前浏览器中。',
+        needItem: '请先添加至少一件商品。',
+        currency: 'CNY',
+        tts: '语音朗读',
+        products: [
+          { id: 1, name: '燃气灶防油垫 25×25', desc: '单包装，易清洁厨房配件', price: 85 },
+          { id: 2, name: '空气炸锅垫 25cm', desc: '实心与透气孔款可选', price: 105 },
+          { id: 3, name: '空气炸锅垫 21×21', desc: '适配紧凑型炸篮', price: 92 }
+        ]
       }
     };
 
-    const products = [
-      {
-        id: 1, cat: "gas", price: "180,000 Toman", views: 0,
-        title: { fa: "محافظ گاز ۲۵×۲۵", en: "Gas Burner Guard 25x25", zh: "燃气灶保护垫 25×25" }
-      },
-      {
-        id: 2, cat: "airfryer", price: "TBD", views: 0,
-        title: { fa: "کفی هواپز ۲۵ سانتی‌متری", en: "Air Fryer Liner 25cm", zh: "空气炸锅垫 25厘米" }
-      }
-    ];
-
-    let lang = "fa";
-    const cart = {};
-
-    const el = {
-      langSelect: document.getElementById("lang-select"),
-      search: document.getElementById("search-input"),
-      cat: document.getElementById("cat-select"),
-      grid: document.getElementById("products-grid"),
-      cartBtn: document.getElementById("cart-btn"),
-      cartItems: document.getElementById("cart-items"),
-      orderForm: document.getElementById("order-form"),
-      orderStatus: document.getElementById("order-status")
+    const state = {
+      lang: localStorage.getItem('mv_lang') || 'fa',
+      cart: JSON.parse(localStorage.getItem('mv_cart') || '[]'),
+      views: (Number(localStorage.getItem('mv_views') || '0') + 1)
     };
+    localStorage.setItem('mv_views', String(state.views));
 
-    function applyLang() {
-      const t = i18n[lang];
-      document.documentElement.lang = t.lang;
+    const el = (id) => document.getElementById(id);
+
+    function saveState() {
+      localStorage.setItem('mv_lang', state.lang);
+      localStorage.setItem('mv_cart', JSON.stringify(state.cart));
+    }
+
+    function render() {
+      const t = i18n[state.lang];
+      document.documentElement.lang = state.lang;
       document.documentElement.dir = t.dir;
-      document.getElementById("brand-title").textContent = t.brand;
-      el.search.placeholder = t.search;
-      el.cat.options[0].textContent = t.allCats;
-      el.cat.options[1].textContent = t.gas;
-      el.cat.options[2].textContent = t.airfryer;
-      document.getElementById("order-heading").textContent = t.orderHeading;
-      document.getElementById("buyer-name").placeholder = t.name;
-      document.getElementById("buyer-contact").placeholder = t.contact;
-      document.getElementById("buyer-note").placeholder = t.note;
-      document.getElementById("submit-order-btn").textContent = t.submit;
-      renderProducts();
-      renderCart();
-    }
 
-    function speak(text) {
-      if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = lang === "fa" ? "fa-IR" : lang === "zh" ? "zh-CN" : "en-US";
-      window.speechSynthesis.speak(u);
-    }
+      el('langSelect').value = state.lang;
+      el('ttsBtn').title = t.tts;
+      el('heroTitle').textContent = t.heroTitle;
+      el('heroSub').textContent = t.heroSub;
+      el('viewsBadge').textContent = t.views(state.views);
+      el('cartTitle').textContent = t.cartTitle;
+      el('totalLabel').textContent = t.total;
+      el('customerName').placeholder = t.namePh;
+      el('customerPhone').placeholder = t.phonePh;
+      el('customerNote').placeholder = t.notePh;
+      el('submitOrderBtn').textContent = t.submit;
 
-    function renderProducts() {
-      const t = i18n[lang];
-      const q = el.search.value.trim().toLowerCase();
-      const c = el.cat.value;
-      const filtered = products.filter((p) => {
-        const name = p.title[lang].toLowerCase();
-        return (c === "all" || p.cat === c) && (!q || name.includes(q));
-      });
+      const totalQty = state.cart.reduce((s, i) => s + i.qty, 0);
+      el('cartJumpBtn').textContent = t.cartBtn(totalQty);
 
-      el.grid.innerHTML = filtered.map((p) => `
+      el('productsGrid').innerHTML = t.products.map((p) => `
         <article class="card">
-          <div class="meta">
-            <span>${t[p.cat]}</span>
-            <span>${t.views}: ${p.views}</span>
-          </div>
-          <h3 style="margin:4px 0;font-size:1rem;">${p.title[lang]}</h3>
-          <div class="price">${p.price}</div>
-          <div class="actions">
-            <button type="button" data-add="${p.id}">${t.add}</button>
-            <button type="button" class="ghost" data-speak="${p.id}">${t.speak}</button>
-          </div>
+          <strong>${p.name}</strong>
+          <div class="muted">${p.desc}</div>
+          <div class="price">${p.price.toLocaleString()} ${t.currency}</div>
+          <button type="button" onclick="addToCart(${p.id})">${t.add}</button>
         </article>
-      `).join("");
+      `).join('');
 
-      el.grid.querySelectorAll("[data-add]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const id = Number(btn.dataset.add);
-          const item = products.find((x) => x.id === id);
-          item.views += 1;
-          cart[id] = (cart[id] || 0) + 1;
-          renderProducts();
-          renderCart();
-        });
-      });
-
-      el.grid.querySelectorAll("[data-speak]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const id = Number(btn.dataset.speak);
-          const item = products.find((x) => x.id === id);
-          speak(`${item.title[lang]}. ${item.price}`);
-        });
-      });
-    }
-
-    function renderCart() {
-      const t = i18n[lang];
-      const entries = Object.entries(cart);
-      const totalCount = entries.reduce((sum, [, qty]) => sum + qty, 0);
-      el.cartBtn.textContent = `${t.cart}: ${totalCount}`;
-
-      if (!entries.length) {
-        el.cartItems.innerHTML = `<div style="color:var(--muted);font-size:0.9rem;">${t.emptyCart}</div>`;
+      if (!state.cart.length) {
+        el('cartItems').innerHTML = `<div class="muted">${t.emptyCart}</div>`;
+        el('totalValue').textContent = `0 ${t.currency}`;
         return;
       }
 
-      el.cartItems.innerHTML = entries.map(([id, qty]) => {
-        const item = products.find((x) => x.id === Number(id));
-        return `<div class="row"><span>${item.title[lang]}</span><strong>×${qty}</strong></div>`;
-      }).join("");
+      let sum = 0;
+      el('cartItems').innerHTML = state.cart.map((item) => {
+        const prod = t.products.find((p) => p.id === item.id) || t.products[0];
+        sum += prod.price * item.qty;
+        return `
+          <div class="cart-item">
+            <div>
+              <strong>${prod.name}</strong>
+              <div class="muted">${item.qty} × ${prod.price.toLocaleString()} ${t.currency}</div>
+            </div>
+            <button type="button" onclick="removeItem(${item.id})">${t.remove}</button>
+          </div>
+        `;
+      }).join('');
+      el('totalValue').textContent = `${sum.toLocaleString()} ${t.currency}`;
     }
 
-    el.langSelect.addEventListener("change", (e) => { lang = e.target.value; applyLang(); });
-    el.search.addEventListener("input", renderProducts);
-    el.cat.addEventListener("change", renderProducts);
-    el.orderForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      el.orderStatus.textContent = i18n[lang].submitted;
-      e.target.reset();
+    window.addToCart = (id) => {
+      const found = state.cart.find((i) => i.id === id);
+      if (found) found.qty += 1;
+      else state.cart.push({ id, qty: 1 });
+      saveState();
+      render();
+    };
+
+    window.removeItem = (id) => {
+      state.cart = state.cart.filter((i) => i.id !== id);
+      saveState();
+      render();
+    };
+
+    el('langSelect').addEventListener('change', (e) => {
+      state.lang = e.target.value;
+      saveState();
+      render();
     });
 
-    applyLang();
+    el('cartJumpBtn').addEventListener('click', () => {
+      el('cartSection').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    el('ttsBtn').addEventListener('click', () => {
+      if (!('speechSynthesis' in window)) return;
+      const t = i18n[state.lang];
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(`${t.heroTitle}. ${t.heroSub}`);
+      utter.lang = state.lang === 'fa' ? 'fa-IR' : state.lang === 'zh' ? 'zh-CN' : 'en-US';
+      window.speechSynthesis.speak(utter);
+    });
+
+    el('orderForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const t = i18n[state.lang];
+      if (!state.cart.length) {
+        el('orderStatus').textContent = t.needItem;
+        return;
+      }
+      state.cart = [];
+      saveState();
+      render();
+      e.target.reset();
+      el('orderStatus').textContent = t.ordered;
+    });
+
+    render();
   </script>
 </body>
 </html>
